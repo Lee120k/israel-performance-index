@@ -1,0 +1,72 @@
+{
+  "name": "קורבנות רצח בחברה הערבית (נשים, נתוני משטרה)",
+  "source": "https://fs.knesset.gov.il/25/Committees/25_cs_bg_9939259.pdf#page=4",
+  "method": "נתוני משטרה דרך הכנסת, 24.11.2025. שחזור חד-ערכי מסך הנרצחות ואחוז מעוגל; סכום 141 תואם תרשים 4. 2025 חלקית: 18 עד 7.9, לא נכללת בגרף שנתי. נתוני 2013–2014 שנמצאו משתמשים בסיווג לא-יהודיות, ולכן אינם מחוברים.",
+  "observations": [
+    {
+      "year": 2015,
+      "value": 14,
+      "total": 28,
+      "roundedPercent": 50
+    },
+    {
+      "year": 2016,
+      "value": 13,
+      "total": 28,
+      "roundedPercent": 46
+    },
+    {
+      "year": 2017,
+      "value": 10,
+      "total": 21,
+      "roundedPercent": 48
+    },
+    {
+      "year": 2018,
+      "value": 14,
+      "total": 29,
+      "roundedPercent": 48
+    },
+    {
+      "year": 2019,
+      "value": 10,
+      "total": 17,
+      "roundedPercent": 59
+    },
+    {
+      "year": 2020,
+      "value": 16,
+      "total": 29,
+      "roundedPercent": 55
+    },
+    {
+      "year": 2021,
+      "value": 16,
+      "total": 27,
+      "roundedPercent": 59
+    },
+    {
+      "year": 2022,
+      "value": 12,
+      "total": 23,
+      "roundedPercent": 52
+    },
+    {
+      "year": 2023,
+      "value": 18,
+      "total": 32,
+      "roundedPercent": 56
+    },
+    {
+      "year": 2024,
+      "value": 18,
+      "total": 35,
+      "roundedPercent": 51
+    }
+  ],
+  "partial": {
+    "year": 2025,
+    "value": 18,
+    "through": "2025-09-07"
+  }
+}
