@@ -143,3 +143,8 @@ Vercel project API omits Git link; automatic deployment root cause not confirmed
 
 ## 2026-12-13 | Founder-requested PM timeline
 Commit f7b8cf1d82b7576da977ba7dca490329b34d70dd adds SVG PM strip and annual tenure summary to regular and expanded chart. Full calendar years only, sums count units only, separate terms, 2026 excluded pending tenure verification. Historical dates require official source verification; strip alignment, short labels, modal behavior and browser QA remain open. Preview dpl_2ngZD1kVHVje8VaHpHfZVikPCzoR https://israel-performance-index-cvhgsk017-lee-2929.vercel.app created; no production promotion. Next verify dates, fix chart alignment and test responsive layout.
+
+## 2026-12-13 independent source review
+- Female homicide 2015–2024: Knesset https://fs.knesset.gov.il/25/Committees/25_cs_bg_9939259.pdf#page=2 chart 1, 2022 corrected 22 to 23. 2025 value 46 withheld pending full-year source verification; 35 through September 7 is partial.
+- Arab female homicide 2020–2024: https://fs.knesset.gov.il/globaldocs/MMM/55e97462-42bd-ef11-a855-005056aa1f91/2_55e97462-42bd-ef11-a855-005056aa1f91_11_20867.pdf#page=2 chart 1, 17,16,12,17,20 victims. No rounded-rate reconstruction.
+- Police yearbook 2024 table 1.4 page 21 reviewed; aggregate case groups are not interchangeable with specific offenses. Remaining detailed tables pending. No UI changes. Data execution passed; browser QA not performed.
