@@ -176,3 +176,5 @@ Inline analysis release f302ac31906f2fa1342cd730655d609514e8e183: full width cha
 13.12.2026 21199daf87b121d6b785cc0fa64f25d044b4979a: compact source dialog, gold selected-term overlays, enlarged screenshot view with portraits and pinned/default conclusion. Syntax passed; browser QA outstanding. Branding uses text wordmark.
 
 13.12.2026 69ea1c5ba32e1e125503c977014ef731a54e0a9a: approved homicide navigation reorganized into seven sections, 19 distinct metric labels; missing series disabled and explicitly marked. No new observations. Syntax passed; browser QA and completeness methodology outstanding.
+
+13.12.2026: d70b6b1 national homicide default and source gap disclosure; fa30895 global portrait selection, red pins, concentrated view button, news disclaimer and minimum 10 article target with gap count. Existing links not reverified; article acquisition and browser QA outstanding.
