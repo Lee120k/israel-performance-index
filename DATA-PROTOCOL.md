@@ -40,3 +40,6 @@ Search Israeli official primary sources FIRST for every metric: CBS (cbs.gov.il)
 
 ## Data-first default
 Open every chart and expanded view with all available observations within explicit user filters, without automatic minister selection. Only explicit selection of an empty period or a genuinely empty metric may show the missing-data state. Reset restores full available coverage. Test initial opening, explicit empty term and return to all data.
+
+## Single-submetric display
+Categories are navigation accordions only, never bulk selectors. Exactly one available submetric is selected at a time across all categories. This supersedes prior group selection and multi-series UI rules. Preserve explicit date filters when switching metrics.
