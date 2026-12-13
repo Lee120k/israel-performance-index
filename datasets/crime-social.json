@@ -1,0 +1,137 @@
+{
+  "series": [
+    {
+      "name": "קורבנות פשיעה קטלנית בחברה הערבית",
+      "unit": "קורבנות",
+      "source": "https://abrahaminitiatives.org.il/wp-content/uploads/2025/01/yozmot-sikum-24-v10.pdf#page=1",
+      "notes": "2015–2017 נתוני משטרה; 2018–2020 ללא מזרח ירושלים",
+      "observations": [
+        {
+          "year": 2015,
+          "value": 58
+        },
+        {
+          "year": 2016,
+          "value": 64
+        },
+        {
+          "year": 2017,
+          "value": 67
+        },
+        {
+          "year": 2018,
+          "value": 71
+        },
+        {
+          "year": 2019,
+          "value": 89
+        },
+        {
+          "year": 2020,
+          "value": 96
+        },
+        {
+          "year": 2021,
+          "value": 126
+        },
+        {
+          "year": 2022,
+          "value": 116
+        },
+        {
+          "year": 2023,
+          "value": 244
+        },
+        {
+          "year": 2024,
+          "value": 230
+        }
+      ]
+    },
+    {
+      "name": "נשים ערביות קורבנות פשיעה קטלנית",
+      "unit": "קורבנות",
+      "source": "https://abrahaminitiatives.org.il/wp-content/uploads/2025/01/yozmot-sikum-24-v10.pdf#page=3",
+      "notes": "לא בהכרח רצח על רקע מגדרי",
+      "observations": [
+        {
+          "year": 2021,
+          "value": 16
+        },
+        {
+          "year": 2022,
+          "value": 13
+        },
+        {
+          "year": 2023,
+          "value": 16
+        },
+        {
+          "year": 2024,
+          "value": 20
+        }
+      ]
+    },
+    {
+      "name": "תלונות על חשד לפגיעה בילדים בגנים רשמיים",
+      "unit": "תלונות",
+      "source": "https://fs.knesset.gov.il/globaldocs/MMM/04a26d17-48e9-f011-a866-005056aa9911/2_04a26d17-48e9-f011-a866-005056aa9911_11_21639.pdf#page=4",
+      "notes": "נתוני משרד החינוך; לא הרשעות",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 95
+        },
+        {
+          "year": 2024,
+          "value": 61
+        },
+        {
+          "year": 2025,
+          "value": 64
+        }
+      ]
+    },
+    {
+      "name": "תיקי משטרה בחשד לפגיעה בילדים בגנים (גיל 3–6)",
+      "unit": "תיקים",
+      "source": "https://fs.knesset.gov.il/globaldocs/MMM/04a26d17-48e9-f011-a866-005056aa9911/2_04a26d17-48e9-f011-a866-005056aa9911_11_21639.pdf#page=4",
+      "notes": "לא מספר ילדים או הרשעות",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 87
+        },
+        {
+          "year": 2024,
+          "value": 96
+        }
+      ]
+    }
+  ],
+  "geography2024": {
+    "source": "https://abrahaminitiatives.org.il/wp-content/uploads/2025/01/yozmot-sikum-24-v10.pdf#page=3",
+    "unit": "קורבנות",
+    "regions": {
+      "גליל": 96,
+      "נגב": 30,
+      "משולש": 52,
+      "ערים מעורבות": 43,
+      "מזרח ירושלים": 9
+    }
+  },
+  "pending": [
+    "רצח בחברה היהודית",
+    "רצח לפי יישוב ומחוז",
+    "רצח במרחב הציבורי",
+    "סחיטת דמי חסות",
+    "עבירות נשק",
+    "אירועי ירי",
+    "אלימות במעונות יום",
+    "אלימות בבתי ספר",
+    "הזנחת ילדים",
+    "כתבי אישום בגין פגיעה בגיל הרך",
+    "שוד",
+    "אמון במשטרה"
+  ]
+}
