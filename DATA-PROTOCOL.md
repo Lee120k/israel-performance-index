@@ -68,3 +68,6 @@ End every interactive execution-chat response with a functional GO button submit
 
 
 DESIGN LOCK — הוראת מייסד מחייבת: אין לשנות עיצוב מאושר, CSS, מבנה HTML, פריסת רכיבים, טיפוגרפיה, צבעים, תצוגת מובייל, נוסחי ממשק או מבנה סיכומים במסגרת עבודת נתונים. שינוי חזותי מחייב דוגמה ואישור מפורש מראש. תיקון רגרסיה לעיצוב המאושר מותר בלבד לאחר זיהוי גרסת ייחוס ובדיקת השוואה. לפני פריסה בדוק diff וצילומי מסך בדסקטופ, טאבלט ומובייל; אם אין יכולת בדיקה חזותית, אין לפרוס שינוי ממשק. אל תשחזר גרסה שלמה באופן שיאבד נתונים או תיקונים. רגרסיה מדווחת 13.12.2026: שתי עמודות צפופות במובייל, סיכום ראשי ממשלה מסורבל, תאריכי ISO והערות פנימיות בממשק. בדוק מול גרסה מאושרת לפני תיקון.
+
+## Approved expanded view: PM and minister
+Founder approved 2026-12-13: PM portrait/name on right of minister; selectable PM tenure and minister tenure, full chart retained, selected interval highlighted, shared concise summary. Separate nonconsecutive PM terms. PM annual summary uses full calendar years only, with verified tenure boundaries; no causal attribution. No redundant long PM summary. Visual QA required before production.
