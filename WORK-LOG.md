@@ -184,3 +184,5 @@ Inline analysis release f302ac31906f2fa1342cd730655d609514e8e183: full width cha
 13.12.2026: fcee877 annual attribution restricted to full tenure years; 2afe270 public navigation ten topics and professional drill-down using existing series, tables, sources and gaps. No synthetic totals. Topic default uses first available series, not necessarily aggregate; geographic data, export, comparisons, article completion and browser QA remain open.
 
 13.12.2026: bde41eb branded capture dialog, navy/gold header, portraits before title, legend, conclusion card, source footer. Syntax passed; browser visual QA pending.
+
+13.12.2026: Founder rejected navigation redesign; 9ca562e reverted it. 9bb0a71 restored original 16 national category labels from prior project discussion; only crime active, other categories explicitly unfinished. Mandatory pre-change backup branch, no unrelated edits or taxonomy changes without explicit approval. Backup: backup/2026-12-13-before-category-restore.
