@@ -263,3 +263,5 @@ Replace the mixed navigation presentations (life-domain tile grid, separate uppe
 - SUPERSEDING founder feedback: remove the entire standalone historical government/person portrait section shown in screenshot 1000091433.jpg, including its previously requested replacement heading. Restore a compact selected-team display directly below the chart title and immediately above the plot. Show only the selected prime minister and responsible minister(s) serving concurrently, side by side, with role title above each portrait and one shared line above the team stating the actual overlapping tenure dates. For multiple selected teams, show separate compact rows; never pair non-overlapping tenures. Preserve filters below chart and their approved heading. Pending implementation.
 
 - Append total shared tenure duration (years and months) at the end of the same team date line, calculated from verified overlapping dates, without counting gaps. Pending implementation.
+
+- Selected-team heading: display the dynamic phrase אחראים לשפר את מדד [שם המדד] above the team, using the currently selected metric name. Pending implementation.
