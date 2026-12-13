@@ -65,3 +65,6 @@ Read this living index and canonical repository files at the start of each itera
 
 ## Interactive execution handoff
 End every interactive execution-chat response with a functional GO button submitting the specific next execution instruction as a new user turn. Do not substitute a website link or decorative text. If unsupported by the interface, disclose and provide a copyable instruction. Never stop executable work merely to offer GO. Include the production URL separately.
+
+
+DESIGN LOCK — הוראת מייסד מחייבת: אין לשנות עיצוב מאושר, CSS, מבנה HTML, פריסת רכיבים, טיפוגרפיה, צבעים, תצוגת מובייל, נוסחי ממשק או מבנה סיכומים במסגרת עבודת נתונים. שינוי חזותי מחייב דוגמה ואישור מפורש מראש. תיקון רגרסיה לעיצוב המאושר מותר בלבד לאחר זיהוי גרסת ייחוס ובדיקת השוואה. לפני פריסה בדוק diff וצילומי מסך בדסקטופ, טאבלט ומובייל; אם אין יכולת בדיקה חזותית, אין לפרוס שינוי ממשק. אל תשחזר גרסה שלמה באופן שיאבד נתונים או תיקונים. רגרסיה מדווחת 13.12.2026: שתי עמודות צפופות במובייל, סיכום ראשי ממשלה מסורבל, תאריכי ISO והערות פנימיות בממשק. בדוק מול גרסה מאושרת לפני תיקון.
