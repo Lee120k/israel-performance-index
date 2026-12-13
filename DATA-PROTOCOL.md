@@ -22,3 +22,6 @@ Publish statistical observations only from competent official public authorities
 
 ## Display priority
 Use official absolute counts as default where available. Retain population-normalized series as secondary comparisons. Never reconstruct counts from rounded rates. News is contextual only, not statistical evidence.
+
+## Public launch blocker: image rights
+- [ ] Verify every portrait's original file, author, commercial-use permission, license and required attribution. Replace or remove images without confirmed rights. Compact external-link overlays are provisional and not proof of license compliance.
