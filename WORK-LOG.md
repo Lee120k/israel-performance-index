@@ -257,3 +257,5 @@ Replace the mixed navigation presentations (life-domain tile grid, separate uppe
 - Government selector: replace the always-open government cards with a single RTL accordion row titled ממשלות ישראל, matching the category navigation. Collapsed by default on initial page entry; expand to show a compact government selection list, preserving selection state and year filters. No automatic expansion on redraw. Pending consolidated implementation.
 
 - Replace HISTORICAL TREND with the exact Hebrew heading ראשי ממשלה ושרים ששירתו את הציבור הישראלי. Use a large bold right-aligned heading in existing navy palette. Pending consolidated UI implementation.
+
+- Add exact Hebrew heading חלוקת הגרף לפי בעלי אחריות immediately above the responsibility-holder filters below the chart. Right-aligned, consistent with existing section headings. Pending consolidated UI implementation.
