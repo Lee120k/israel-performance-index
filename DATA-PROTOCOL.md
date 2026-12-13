@@ -91,3 +91,6 @@ Founder approved 2026-12-13: PM portrait/name on right of minister; selectable P
 
 ## Founder override 2026-12-13 — historical crime integration
 מקור רשמי מזוהה עם ערך, שנה והגדרת מדד תואמת מספיק לאימות; אין חובה להצלבה נוספת או בדיקה חזותית עצמאית כשאין סתירה. במקרה של סתירה בין מקורות יש לפנות למייסד להכרעה ולא לבחור עצמאית. מאושרת הטמעת נתוני פשיעה היסטוריים העומדים בתנאים, גיבוי, QA ופריסה ללא שינוי עיצוב. אין היתר להמציא ערכים או לאחד הגדרות שונות.
+
+## Founder execution priority 2026-12-13
+Bulk extraction and immediate integration of eligible official observations. Isolate conflicting observations only; never block unrelated series. Measure net new live observations and coverage, not searches or log entries. Preserve design; QA and deploy approved data changes. Ask founder on unresolved conflicting values.
