@@ -157,7 +157,7 @@ function openSources(){
  add('h4','נתונים קיימים');
  const list=document.createElement('ul');sourceDialog.append(list);
  m[2].forEach((v,i)=>{if(!Number.isFinite(v))return;const li=document.createElement('li');li.textContent=(m[1]+i)+' | '+fmt(v)+' '+m[3]+' ';const o=meta.observations?.find(o=>o.year===m[1]+i);const url=o?.source||meta.source;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='מקור '+(o?.table||meta.table||'');li.append(a);}list.append(li);});
- if(!list.children.length)add('p','אין תצפיות זמינות.');
+ if(!list.children.length)add('p','נתונים מתמלאים');
  add('h4','נתונים מתמלאים');
  const start=meta.coverageStart??2008,end=meta.coverageEnd??new Date().getFullYear()-1;
  const missing=Array.from({length:Math.max(0,end-start+1)},(_,i)=>start+i).filter(y=>!Number.isFinite(m[2][y-m[1]]));
