@@ -43,3 +43,6 @@ Open every chart and expanded view with all available observations within explic
 
 ## Single-submetric display
 Categories are navigation accordions only, never bulk selectors. Exactly one available submetric is selected at a time across all categories. This supersedes prior group selection and multi-series UI rules. Preserve explicit date filters when switching metrics.
+
+## Public metric descriptions
+Use concise factual source-aligned descriptions of the measured event and unit. Do not copy internal research notes into tooltips or add generic caveats about overlap or prevalence. Keep necessary source-specific distinctions and material limitations in methodology and provenance; do not mislabel cases as victims. Unverified data remains unpublished.
