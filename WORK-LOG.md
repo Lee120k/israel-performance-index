@@ -237,3 +237,7 @@ Committed 18 additional annual observations (2014–2019) for theft from vehicle
 
 ## 13.12.2026 — continuous tenure shading
 Founder-approved chart-only fix commit 4f18d6f2837290e6cc0ef082657056115fcb184a; backup backup/2026-12-13-before-continuous-overlay. Calendar-year cells share axis with continuous clipped/merged tenure bands; missing observations do not suppress bands; expanded capture clones SVG. Existing gold retained. Exact stored dates used when available; dates not independently verified. JS syntax and three interval tests passed; browser/mobile QA and production deployment not verified. No statistical values changed.
+
+
+## 2026-12-13: approved tenure cards and data availability display
+One portrait per person, government portrait dimensions, name, each recorded tenure on its own unbroken month.year range, cumulative completed months from exact dates (otherwise pending verification), selection below. Preserve continuous date-based tenure shading independently of observations; incomplete and empty metrics use נתונים מתמלאים and remain selectable. No fabricated observations. Implementation commit 1602abf7524888fc67c8bb8f4b5dd24bfdef5438; backup backup/2026-12-13-before-tenure-cards. Browser QA and production verification pending.
