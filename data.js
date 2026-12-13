@@ -74,3 +74,6 @@ for(const [name,start,values,source,page] of historical){
  metricMeta[name]={...meta,notes:meta.notes+'; נתונים היסטוריים משנתונים קודמים, פערים נשמרו. '+source,observations:[...observations,...(meta.observations||[]).map(o=>({...o,source:o.source||meta.source}))]};
 }
 }
+
+// Historical national homicide totals, Knesset research 6 Dec 2023, p8. Conflicting 2022 and 2024 vintages not resolved here.
+{const name='קורבנות רצח',m=data.find(x=>x[0]===name),meta=metricMeta[name],source='https://fs.knesset.gov.il/globaldocs/MMM/721d72dd-37fe-ed11-815c-005056aa4246/2_721d72dd-37fe-ed11-815c-005056aa4246_11_20437.pdf#page=8',historical=[154,193,208,171,159,169,153,135,120,144,150,147,128,131,129,120,110,136,124,142,147,173];const oldStart=m[1],old=m[2];m[1]=2000;m[2]=Array.from({length:oldStart+old.length-2000},(_,i)=>i<historical.length?historical[i]:2000+i>=oldStart?old[2000+i-oldStart]:null);metricMeta[name]={...meta,notes:meta.notes+'; 2000–2021 מקור הכנסת עמ׳ 8; 2022–2023 חסרים עד הכרעה או השלמת מקור. '+source,observations:[...historical.map((value,i)=>({year:2000+i,value,unit:'קורבנות',source,page:8,table:'תרשים 3'})),...old.map((value,i)=>({year:oldStart+i,value,unit:'קורבנות',source:meta.source,page:3}))]};}
