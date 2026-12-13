@@ -119,3 +119,9 @@
 - Open discrepancy: article reports 20 Arab female victims in 2024 versus 18 in existing series; no numerical change pending primary-source inspection.
 - Knesset PDF 25_cs_mmm_6971798 and CBS PDF 18_26_374b could not be opened; total homicide discrepancy 282 vs 286 remains unresolved. No source verification claimed.
 - Browser QA remains open.
+
+## 2026-12-13 — source verification
+- Verified police data via Knesset chart 1 https://fs.knesset.gov.il/25/Committees/25_cs_mmm_6971798.pdf#page=3 : victims 2021–24 173,148,300,282; incidents 161,142,274,263. Existing 2024 value 286 unresolved; preserve separately pending revision reconciliation.
+- Verified women 2023 32, 2024 35, https://main.knesset.gov.il/News/PressReleases/Pages/press30092025z.aspx ; 2025 partial observations must not be annualized.
+- Verified article title/content https://www.ynet.co.il/news/article/hjuaekowlx (31 July 2025) and https://www.walla.co.il/news/law/3835282 (4 May 2026). Both already in app catalog. Other links pending.
+- Browser QA and minors source extraction remain open.
