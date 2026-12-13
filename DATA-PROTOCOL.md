@@ -97,3 +97,6 @@ Bulk extraction and immediate integration of eligible official observations. Iso
 
 ## Founder QA timing override 2026-12-13
 Full functional and visual QA is deferred to the end of the work phase, not after each incremental change. Keep basic deployment integrity checks and record outstanding QA. Do not block incremental deployment on full QA.
+
+## Founder override 2026-12-13: global 20% discrepancy rule
+Across all metrics, categories and years, prefer continuity over gaps when official observations have matching definitions, units, population, geography and period. For numeric discrepancies up to and including 20%, select the most suitable official source, preferring the producing agency, latest comparable revision and consistent historical series. Calculate the spread relative to the smaller absolute value (zero versus nonzero requires review). Record both values, source locators, percentage and rationale. Above 20% or incompatible definitions require review; never average, estimate or invent values. Apply retrospectively to quarantined observations blocked solely by numeric conflicts. This supersedes earlier mandatory founder referral for comparable discrepancies within 20%; other provenance and publication requirements remain. Founder approved integration of eligible observations, crime first, without design changes.
