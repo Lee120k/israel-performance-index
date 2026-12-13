@@ -232,3 +232,5 @@ Committed 18 additional annual observations (2014–2019) for theft from vehicle
 
 ## Homicide extension 13.12.2026
 22 national observations 2000–2021 added from Knesset 6.12.2023 p8 https://fs.knesset.gov.il/globaldocs/MMM/721d72dd-37fe-ed11-815c-005056aa4246/2_721d72dd-37fe-ed11-815c-005056aa4246_11_20437.pdf#page=8 . 2022 conflict 147 vs 148, 2023 pending, existing 2024–25 retained. Earlier 1980–99 different methodology and gaps. Commit ef847614e864b1f3bdc280432190db0580f77596; staging dpl_BAkQ4YRz6bPDFWmhVDkF9ktApwKB initiated; runtime QA and production promotion not confirmed. No design edits.
+
+13.12.2026 Production redeploy dpl_AD7JWsHq7cBsZ78geDmtFdbt6gE8 from ef847614e864b1f3bdc280432190db0580f77596. Staging HTML/data.js/app.js HTTP 200; production data.js HTTP 200 includes both historical extensions. Browser interaction QA not performed. No design edits. Further crime expansion pending.
