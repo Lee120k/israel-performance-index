@@ -154,3 +154,5 @@ Commit f3e1621696ac3a38bbe8b16c40704ccfdcb02746 excludes transition years from e
 
 ## Founder UI batch
 57def2461e07bf38bcf5297aa0b0804c64df3c85 implements portrait columns, role responsibility dialogs (Basic Law section 4, gov.il minister office and policing goals), unified chevrons, full chart for tenure selection, separate summaries. Syntax passed; browser QA not performed, automated QA deferred. Production deployment dpl_Dd1K6P9xvjiAtbcgQHaqbL1X1Cm5 requested. Exact tenure verification and crime data remain open.
+
+Founder correction a4ceb287605ef4d00dc409e7adfca1b7d53fceee: per-PM tenure portrait rows, narrative styling, neutral <=5% change, flatten homicide family. Syntax passed; browser QA deferred. Production dpl_HLLLzh2DjSKvinwmGyGCvJSPCPzv.
