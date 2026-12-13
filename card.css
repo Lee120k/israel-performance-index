@@ -1,74 +1,83 @@
-*{box-sizing:border-box}
-html,body{margin:0;background:#EFEBE3;color:#13213C;font-family:Heebo,Arial,sans-serif;-webkit-text-size-adjust:100%}
-.page{max-width:420px;margin:0 auto;padding:12px}
-button,select{font:inherit;color:inherit}
+/* Metric card inside the main site (#ipi-card-root). Replaces the old screenshot frame, filters, tenure bars and conclusions. */
+body.ipi-card-mode .layout .ipi-graph-filters,
+body.ipi-card-mode #ipi-capture-frame,
+body.ipi-card-mode .ipi-tenure-bars,
+body.ipi-card-mode .ipi-compact-source,
+body.ipi-card-mode #ipi-conclusions{display:none!important}
 
-/* Controls: outside the screenshot card */
-.controls{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
-.back{color:#13213C;font-size:14px;align-self:flex-start}
-.row{display:flex;flex-direction:column;gap:4px}
-.row label{font-weight:700;font-size:15px}
-.row select,.pair select{width:100%;min-height:44px;border:1.5px solid #13213C;border-radius:10px;background:#fff;padding:0 10px;font-size:16px}
-.pair{display:flex;align-items:center;gap:8px}
-.pair select{flex:1}
-.pair span{flex:none;font-size:15px}
-.sub{margin:6px 0 0;font-size:17px}
-.capture-btn,.capture-exit{min-height:44px;border:0;border-radius:10px;background:#13213C;color:#fff;font-weight:700;font-size:16px;padding:0 16px;cursor:pointer}
-.capture-exit{display:none;margin:12px auto 0;width:100%}
+#ipi-card-root{--navy:#13213C;--gold:#7A6232;max-width:420px;margin:0 auto 16px;padding:12px;background:#EFEBE3;border-radius:14px;color:var(--navy);font-family:Heebo,Arial,sans-serif;direction:rtl;text-align:right}
+#ipi-card-root *{box-sizing:border-box}
+#ipi-card-root button,#ipi-card-root select{font-family:inherit;color:inherit;letter-spacing:normal;text-transform:none;box-shadow:none;width:auto;margin:0}
+#ipi-card-root .ipc-tenure{gap:0!important;font-size:11.5px!important;line-height:1.3!important;min-height:0!important;padding:2px 4px!important;width:auto}
+#ipi-card-root .ipc-role-btn{display:inline-block!important;font-size:11.5px!important;line-height:1.2!important;min-height:26px!important;padding:2px 10px!important}
+#ipi-card-root .ipc-portrait{min-height:0!important;padding:0!important;width:64px!important;height:64px!important}
+#ipi-card-root .ipc-title{font-size:21px!important;margin:4px 0 0!important;letter-spacing:normal!important}
+#ipi-card-root p{margin-top:0}
 
-/* Card */
-.card{background:#fff;border:4px solid #13213C;border-radius:18px;padding:14px 14px 10px;overflow:hidden}
-.brand{color:#7A6232;font-size:12.5px;font-weight:700;letter-spacing:.2px}
-.title{margin:4px 0 0;font-size:21px;line-height:1.25;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.range{unicode-bidi:isolate;direction:ltr;display:inline-block}
-.hero-pct{font-size:44px;font-weight:800;line-height:1.05;margin-top:6px;direction:ltr;text-align:right}
-.hero-line{margin:2px 0 8px;font-size:15px;line-height:1.35}
+.ipc-controls{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.ipc-row{display:flex;flex-direction:column;gap:4px}
+.ipc-row label{font-weight:700;font-size:15px}
+.ipc-row select{width:100%;min-height:44px;border:1.5px solid var(--navy);border-radius:10px;background:#fff;padding:0 10px;font-size:16px}
+.ipc-pair{display:flex;align-items:center;gap:8px}
+.ipc-pair select{flex:1}
+.ipc-pair span{flex:none;font-size:15px}
+.ipc-capture,.ipc-exit{min-height:44px;border:0;border-radius:10px;background:var(--navy);color:#fff!important;font-weight:700;font-size:16px;padding:0 16px;cursor:pointer}
+.ipc-exit{display:none;margin:12px auto 0;width:100%}
 
-.people{display:flex;gap:8px;margin:2px 0 4px}
-.people[hidden]{display:none}
-.person{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
-.person.pm{order:0}.person.min{order:1}
-.portrait{width:64px;height:64px;border-radius:50%;border:2px solid #C9C3B6;padding:0;overflow:hidden;background:#F3EDE1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
-.initials{font-weight:800;font-size:20px;color:#7A6232}
-.pname{font-weight:700;font-size:14px;line-height:1.2}
-.tenure{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:2px 4px;border-radius:6px;font-size:11.5px;line-height:1.3;color:#3A4558;cursor:pointer}
-.tenure.on{background:#E2D4B8;color:#13213C}
-.tenure sup{color:#7A6232}
-.role-btn{border:1px solid #13213C;background:#fff;border-radius:999px;font-size:11.5px;padding:2px 10px;min-height:26px;cursor:pointer}
+.ipc-card{background:#fff;border:4px solid var(--navy);border-radius:18px;padding:14px 14px 10px;overflow:hidden}
+.ipc-brand{color:var(--gold);font-size:12.5px;font-weight:700}
+.ipc-title{margin:4px 0 0;font-size:21px;line-height:1.25;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--navy)}
+.ipc-range{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.ipc-pct{font-size:44px;font-weight:800;line-height:1.05;margin-top:6px;direction:ltr;text-align:right}
+.ipc-line{margin:2px 0 8px;font-size:15px;line-height:1.35}
 
-.chart{width:100%;height:auto;display:block;margin-top:2px}
-.chart .grid{stroke:#E6E2DA;stroke-width:1}
-.chart .tick{font-size:10px;fill:#4A5568;font-family:Heebo,Arial,sans-serif}
-.chart .val{font-size:11.5px;font-weight:700;fill:#13213C;font-family:Heebo,Arial,sans-serif}
-.chart .break{stroke:#7A6232;stroke-width:1;stroke-dasharray:2 3}
-.chart .empty{font-size:14px;fill:#4A5568}
-.legend{display:flex;gap:14px;justify-content:center;font-size:12px;margin:2px 0 4px}
-.legend i{font-style:normal;font-size:10px}
-.legend .up{color:#A8362D}.legend .down{color:#26764D}.legend .flat{color:#9AA0AD}
-.foot{border-top:1px solid #E6E2DA;padding-top:5px}
-.foot p{margin:0 0 2px;font-size:10.5px;line-height:1.35;color:#4A5568}
-.foot p:first-child{color:#7A6232;font-weight:700}
+.ipc-people{display:flex;gap:8px;margin:2px 0 4px}
+.ipc-people[hidden]{display:none}
+.ipc-person{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.ipc-person.pm{order:0}.ipc-person.min{order:1}
+.ipc-portrait{width:64px;height:64px;border-radius:50%;border:2px solid #C9C3B6;padding:0;overflow:hidden;background:#F3EDE1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ipc-portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ipc-initials{font-weight:800;font-size:20px;color:var(--gold)}
+.ipc-pname{font-weight:700;font-size:14px;line-height:1.2}
+.ipc-tenure{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:2px 4px;border-radius:6px;font-size:11.5px;line-height:1.3;color:#3A4558;cursor:pointer}
+.ipc-tenure.on{background:#E2D4B8;color:var(--navy)}
+.ipc-tenure sup{color:var(--gold)}
+.ipc-role-btn{border:1px solid var(--navy);background:#fff;border-radius:999px;font-size:11.5px;padding:2px 10px;min-height:26px;cursor:pointer}
 
-/* Conclusions */
-.conclusions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.conclusions li{background:#fff;border:1.5px solid #D8D2C6;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}
-.conclusions li.pinned{border-color:#13213C}
-.c-main{flex:1;min-width:0;display:flex;flex-direction:column}
-.c-main strong{font-size:22px;direction:ltr;text-align:right}
-.c-main span{font-size:13.5px;line-height:1.35}
-.c-tools{display:flex;flex-direction:column;gap:4px}
-.c-tools button{min-width:44px;min-height:32px;border:1px solid #13213C;background:#fff;border-radius:8px;cursor:pointer;font-size:12px}
-.c-tools button:disabled{opacity:.35;cursor:default}
-.c-tools .pin[aria-pressed=true]{background:#13213C;color:#fff}
+.ipc-chart{width:100%;height:auto;display:block;margin-top:2px}
+.ipc-chart .ipc-grid{stroke:#E6E2DA;stroke-width:1}
+.ipc-chart .ipc-tick{font-size:10px;fill:#4A5568;font-family:Heebo,Arial,sans-serif}
+.ipc-chart .ipc-val{font-size:11.5px;font-weight:700;fill:var(--navy);font-family:Heebo,Arial,sans-serif}
+.ipc-chart .ipc-break{stroke:var(--gold);stroke-width:1;stroke-dasharray:2 3}
+.ipc-chart .ipc-empty{font-size:14px;fill:#4A5568}
+.ipc-legend{display:flex;gap:14px;justify-content:center;font-size:12px;margin:2px 0 4px}
+.ipc-legend i{font-style:normal;font-size:10px}
+.ipc-legend .up{color:#A8362D}.ipc-legend .down{color:#26764D}.ipc-legend .flat{color:#9AA0AD}
+.ipc-foot{border-top:1px solid #E6E2DA;padding-top:5px}
+.ipc-foot p{margin:0 0 2px;font-size:10.5px;line-height:1.35;color:#4A5568}
+.ipc-foot p:first-child{color:var(--gold);font-weight:700}
 
-/* Role explanation */
-.role-pop{position:fixed;inset:0;background:rgba(19,33,60,.45);display:flex;align-items:center;justify-content:center;padding:20px}
-.role-pop[hidden]{display:none}
-.role-box{background:#fff;border-radius:14px;padding:16px;max-width:340px;font-size:14.5px;line-height:1.5}
-.role-box button{margin-top:10px;min-height:44px;width:100%;border:0;border-radius:10px;background:#13213C;color:#fff;font-weight:700}
+.ipc-conclusions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ipc-conclusions li{background:#fff;border:1.5px solid #D8D2C6;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}
+.ipc-conclusions li.ipc-pinned{border-color:var(--navy)}
+.ipc-c-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.ipc-c-main strong{font-size:22px;direction:ltr;text-align:right}
+.ipc-c-main span{font-size:13.5px;line-height:1.35}
+.ipc-c-tools{display:flex;flex-direction:column;gap:4px}
+.ipc-c-tools button{min-width:44px;min-height:32px;border:1px solid var(--navy);background:#fff;border-radius:8px;cursor:pointer;font-size:12px}
+.ipc-c-tools button:disabled{opacity:.35;cursor:default}
+.ipc-c-tools .ipc-pin[aria-pressed=true]{background:var(--navy);color:#fff}
 
-/* Capture mode: only the card is visible; exit sits below it */
-body.capture .controls,body.capture .role-btn{display:none}
-body.capture .capture-exit{display:block}
-body.capture .page{padding:12px}
+.ipc-role-pop{position:fixed;inset:0;background:rgba(19,33,60,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.ipc-role-pop[hidden]{display:none}
+.ipc-role-box{background:#fff;border-radius:14px;padding:16px;max-width:340px;font-size:14.5px;line-height:1.5}
+.ipc-role-box button{margin-top:10px;min-height:44px;width:100%;border:0;border-radius:10px;background:var(--navy);color:#fff!important;font-weight:700}
+
+/* Capture mode: only the card on screen; exit button below it. card.js marks ancestors (.ipc-keep) and hides their other children (.ipc-off). */
+body.ipi-capture{background:#EFEBE3}
+.ipc-off{display:none!important}
+body.ipi-capture .ipc-keep{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;min-height:0!important;max-width:none!important}
+body.ipi-capture #ipi-card-root .ipc-controls,body.ipi-capture #ipi-card-root .ipc-role-btn{display:none!important}
+#ipi-card-root .ipc-nw{white-space:nowrap}
+body.ipi-capture .ipc-exit{display:block}
+body.ipi-capture #ipi-card-root{margin:0 auto}

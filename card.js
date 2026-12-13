@@ -1,8 +1,9 @@
-// Metric card: one shareable 390×700 screenshot per metric. Reads `data` and `metricMeta` from data.js.
-// URL: card.html?m=<metric name>. Default: national homicide victims.
+// Metric card inside the main site: replaces the old screenshot frame, filters, tenure bars and conclusions.
+// Follows the metric selected in the main menu (#choices). Reads `data` and `metricMeta` from data.js.
+// Test deep links: ?pm=netanyahu&min=bengvir&from=2008&to=2025&capture=1
 (() => {
 'use strict';
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById('ipc-' + id);
 const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
 const COLORS = { up: '#A8362D', down: '#26764D', flat: '#9AA0AD', navy: '#13213C', gold: '#7A6232', band: '#F3EDE1', overlap: '#E2D4B8' };
 
@@ -61,26 +62,56 @@ const dirOf = (a, b) => b > a ? 'up' : b < a ? 'down' : 'flat';
 const dirWord = d => ({ up: 'עלייה', down: 'ירידה', flat: 'ללא שינוי' }[d]);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Metric selection
+// Mount markup into the existing layout, in place of the old capture unit.
+const host = document.querySelector('.layout .ipi-graph-filters') || document.getElementById('ipi-capture-frame');
+if (!host) return;
+const root = document.createElement('div');
+root.id = 'ipi-card-root';
+root.innerHTML = `
+  <section class="ipc-controls" aria-label="מסננים">
+    <div class="ipc-row"><label for="ipc-from">תקופה</label><div class="ipc-pair"><select id="ipc-from"></select><span>עד</span><select id="ipc-to"></select></div></div>
+    <div class="ipc-row"><label for="ipc-pm">ראש ממשלה</label><select id="ipc-pm"></select></div>
+    <div class="ipc-row"><label for="ipc-min">שר מכהן</label><select id="ipc-min"></select></div>
+  </section>
+  <article class="ipc-card" id="ipc-card">
+    <div class="ipc-brand">מדד הביצועים של ישראל · פשיעה</div>
+    <h2 class="ipc-title" id="ipc-title"></h2>
+    <div class="ipc-pct" id="ipc-heroPct"></div>
+    <p class="ipc-line" id="ipc-heroLine"></p>
+    <div class="ipc-people" id="ipc-people"></div>
+    <svg class="ipc-chart" id="ipc-chart" viewBox="0 0 340 210" role="img" aria-label="גרף המדד לאורך זמן"></svg>
+    <div class="ipc-legend"><span><i class="up">▲</i> עלייה</span><span><i class="down">▼</i> ירידה</span><span><i class="flat">■</i> ללא שינוי</span></div>
+    <footer class="ipc-foot" id="ipc-foot"></footer>
+  </article>
+  <button type="button" class="ipc-exit" id="ipc-exitCapture">יציאה ממצב צילום</button>
+  <section class="ipc-controls" aria-label="מסקנות">
+    <button type="button" class="ipc-capture" id="ipc-capture">מצב צילום</button>
+    <ol class="ipc-conclusions" id="ipc-conclusions"></ol>
+  </section>
+  <div class="ipc-role-pop" id="ipc-rolePop" hidden><div class="ipc-role-box"><p id="ipc-roleText"></p><button type="button" id="ipc-roleClose">סגירה</button></div></div>`;
+host.parentNode.insertBefore(root, host);
+document.body.classList.add('ipi-card-mode');
+
 const params = new URLSearchParams(location.search);
-const metricName = params.get('m') || 'קורבנות רצח';
-const rows = data.filter(m => m[0] === metricName && m[2].some(Number.isFinite));
-const metric = rows.sort((a, b) => b[2].filter(Number.isFinite).length - a[2].filter(Number.isFinite).length)[0];
-if (!metric) { document.body.innerHTML = '<p style="padding:20px">אין נתונים למדד זה.</p>'; return; }
-const meta = metricMeta[metricName] || {};
-const unit = metric[3] || '';
-const obs = metric[2].map((v, i) => [metric[1] + i, v]).filter(p => Number.isFinite(p[1]));
-const firstYear = obs[0][0], lastYear = obs.at(-1)[0];
-
-const state = {
-  from: Math.max(firstYear, 2008) <= lastYear ? Math.max(firstYear, 2008) : firstYear,
-  to: lastYear, pm: '', min: '', order: [], pinned: 'all', capture: false,
+let metricName, meta, unit, obs = [], firstYear, lastYear, years = [];
+const state = { from: 2008, to: 2025, pm: '', min: '', order: [], pinned: 'all', capture: false };
+function setMetric(name) {
+  const rows = data.filter(m => m[0] === name && m[2].some(Number.isFinite));
+  const metric = rows.sort((a, b) => b[2].filter(Number.isFinite).length - a[2].filter(Number.isFinite).length)[0];
+  metricName = name; meta = metricMeta[name] || {}; unit = metric ? metric[3] || '' : '';
+  obs = metric ? metric[2].map((v, i) => [metric[1] + i, v]).filter(p => Number.isFinite(p[1])) : [];
+  firstYear = obs.length ? obs[0][0] : 2008; lastYear = obs.length ? obs.at(-1)[0] : 2025;
+  years = []; for (let y = firstYear; y <= lastYear; y++) years.push(y);
+  $('from').innerHTML = years.map(y => `<option>${y}</option>`).join('');
+  $('to').innerHTML = years.map(y => `<option>${y}</option>`).join('');
+  state.from = firstYear <= 2008 && lastYear >= 2008 ? 2008 : firstYear;
+  state.to = lastYear; state.order = []; state.pinned = 'all';
+  $('from').value = state.from; $('to').value = state.to;
+}
+const selectedMetricName = () => {
+  const el = document.querySelector('#choices input:checked');
+  return el && data[+el.value] ? data[+el.value][0] : 'קורבנות רצח';
 };
-
-// Controls
-const years = []; for (let y = firstYear; y <= lastYear; y++) years.push(y);
-$('from').innerHTML = years.map(y => `<option>${y}</option>`).join('');
-$('to').innerHTML = years.map(y => `<option>${y}</option>`).join('');
 
 function peopleIn(office) {
   const seen = new Map();
@@ -139,12 +170,13 @@ const pctOf = c => c.a && c.a[1] !== 0 ? (c.b[1] / c.a[1] - 1) * 100 : null;
 // Render
 function render() {
   fillPeople();
+  if (!obs.length) { $('title').textContent = metricName; $('heroPct').textContent = ''; $('heroLine').textContent = 'נתונים מתמלאים'; $('people').hidden = true; $('chart').innerHTML = ''; $('foot').innerHTML = ''; $('conclusions').innerHTML = ''; return; }
   const list = conclusions();
   const hero = list.find(c => c.key === state.pinned) || list[0];
 
   // Title with LTR-isolated range
   const range = `${state.from}–${state.to}`;
-  $('title').innerHTML = `${esc(metricName)} <bdi dir="ltr" class="range">${range}</bdi>`;
+  $('title').innerHTML = `${esc(metricName)} <bdi dir="ltr" class="ipc-range">${range}</bdi>`;
 
   const p = pctOf(hero);
   $('heroPct').textContent = p === null ? '—' : pctTxt(p);
@@ -164,11 +196,11 @@ function renderPeople() {
     if (!who) continue;
     const ts_ = selectedTenures().filter(t => t.who === who);
     const p = PEOPLE[who];
-    blocks.push(`<div class="person ${office}">
-      <button type="button" class="portrait" data-person="${who}" aria-label="הדגשת הכהונה של ${esc(p.name)}"><img src="${W + encodeURIComponent(p.photo)}?width=160" alt="${esc(p.name)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'initials',textContent:'${esc((w => w[0][0] + w.at(-1)[0])(p.name.split(' ')))}'}))"></button>
-      <div class="pname">${esc(p.name)}</div>
-      ${ts_.map(t => `<button type="button" class="tenure ${state.pinned === t.id ? 'on' : ''}" data-tenure="${t.id}"><span>${esc(roleTitle(t))}${t.acting ? ' (בפועל)' : ''} · ממשלה ${t.gov}</span><bdi dir="ltr">${tenureLabel(t)}</bdi>${t.breakAt ? '<sup>*</sup>' : ''}</button>`).join('')}
-      <button type="button" class="role-btn" data-role="${office}">הסבר התפקיד</button>
+    blocks.push(`<div class="ipc-person ${office}">
+      <button type="button" class="ipc-portrait" data-person="${who}" aria-label="הדגשת הכהונה של ${esc(p.name)}"><img src="${W + encodeURIComponent(p.photo)}?width=160" alt="${esc(p.name)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ipc-initials',textContent:'${esc((w => w[0][0] + w.at(-1)[0])(p.name.split(' ')))}'}))"></button>
+      <div class="ipc-pname">${esc(p.name)}</div>
+      ${ts_.map(t => `<button type="button" class="ipc-tenure ${state.pinned === t.id ? 'on' : ''}" data-tenure="${t.id}"><span>${esc(roleTitle(t))}${t.acting ? ' (בפועל)' : ''}</span><span class="ipc-nw">ממשלה <bdi dir="ltr">${t.gov}</bdi> · <bdi dir="ltr">${tenureLabel(t)}</bdi>${t.breakAt ? '<sup>*</sup>' : ''}</span></button>`).join('')}
+      <button type="button" class="ipc-role-btn" data-role="${office}">הסבר התפקיד</button>
     </div>`);
   }
   $('people').innerHTML = blocks.join('');
@@ -185,7 +217,7 @@ function renderChart(hero) {
   const svg = $('chart');
   const a = state.from, b = state.to;
   const pts = obs.filter(([y]) => y >= a && y <= b);
-  if (!pts.length) { svg.innerHTML = '<text x="170" y="105" text-anchor="middle" class="empty">אין נתונים בתקופה</text>'; return; }
+  if (!pts.length) { svg.innerHTML = '<text x="170" y="105" text-anchor="middle" class="ipc-empty">אין נתונים בתקופה</text>'; return; }
   const L = 34, R = 332, T = 22, B = 178;
   const x = t => L + (t - a) / (b + 1 - a) * (R - L);
   const max = Math.max(...pts.map(p => p[1]));
@@ -204,15 +236,15 @@ function renderChart(hero) {
   }
 
   // Grid and Y ticks
-  for (let v = 0; v <= top + 1e-9; v += step) s += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 5}" y="${y(v) + 3.5}" text-anchor="end" class="tick">${fmt(v)}</text>`;
+  for (let v = 0; v <= top + 1e-9; v += step) s += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" class="ipc-grid"/><text x="${L - 5}" y="${y(v) + 3.5}" text-anchor="end" class="ipc-tick">${fmt(v)}</text>`;
   // X ticks: first and last year always, a few between
   const span = b - a, every = span <= 6 ? 1 : span <= 12 ? 2 : span <= 24 ? 4 : 5;
   const xt = new Set([a, b]); for (let yr = a + every; yr < b - every / 2; yr += every) xt.add(yr);
-  for (const yr of xt) s += `<text x="${x(yr + 0.5)}" y="${B + 15}" text-anchor="middle" class="tick">${yr}</text>`;
+  for (const yr of xt) s += `<text x="${x(yr + 0.5)}" y="${B + 15}" text-anchor="middle" class="ipc-tick">${yr}</text>`;
 
   // Ben Gvir break marker (dotted vertical, not a data line)
   const bg = selectedTenures().find(t => t.breakAt);
-  if (bg) { const m = bg.breakAt[0] + (bg.breakAt[1] - 1) / 12 + 1 / 12; if (m >= a && m <= b + 1) s += `<line x1="${x(m)}" x2="${x(m)}" y1="${T - 8}" y2="${B}" class="break"/><text x="${x(m) + 3}" y="${T - 1}" class="tick">*</text>`; }
+  if (bg) { const m = bg.breakAt[0] + (bg.breakAt[1] - 1) / 12 + 1 / 12; if (m >= a && m <= b + 1) s += `<line x1="${x(m)}" x2="${x(m)}" y1="${T - 8}" y2="${B}" class="ipc-break"/><text x="${x(m) + 3}" y="${T - 1}" class="ipc-tick">*</text>`; }
 
   // Segments: connect existing observations, colored by direction only. Gaps are bridged without inventing points.
   for (let i = 1; i < pts.length; i++) {
@@ -232,7 +264,7 @@ function renderChart(hero) {
     const lx = Math.min(R - 10, Math.max(L + 10, x(yr + 0.5))), ly = below ? y(v) + 14 : y(v) - 7;
     if (placed.some(p => Math.abs(p.x - lx) < 26 && Math.abs(p.y - ly) < 12)) continue;
     placed.push({ i, x: lx, y: ly });
-    s += `<text x="${lx}" y="${ly}" text-anchor="middle" class="val">${fmt(v)}</text>`;
+    s += `<text x="${lx}" y="${ly}" text-anchor="middle" class="ipc-val">${fmt(v)}</text>`;
   }
   svg.innerHTML = s;
 }
@@ -253,12 +285,12 @@ function renderFoot() {
 function renderConclusions(list) {
   $('conclusions').innerHTML = list.map((c, i) => {
     const p = pctOf(c), d = c.a ? dirOf(c.a[1], c.b[1]) : 'flat';
-    return `<li class="${state.pinned === c.key ? 'pinned' : ''}">
-      <div class="c-main"><strong style="color:${COLORS[d]}">${p === null ? '—' : pctTxt(p)}</strong><span>${esc(c.label)}: ${esc(sentence(c))}</span></div>
-      <div class="c-tools">
+    return `<li class="${state.pinned === c.key ? 'ipc-pinned' : ''}">
+      <div class="ipc-c-main"><strong style="color:${COLORS[d]}">${p === null ? '—' : pctTxt(p)}</strong><span>${esc(c.label)}: ${esc(sentence(c))}</span></div>
+      <div class="ipc-c-tools">
         <button type="button" data-move="${i}" data-dir="-1" aria-label="העלאה" ${i === 0 ? 'disabled' : ''}>▲</button>
         <button type="button" data-move="${i}" data-dir="1" aria-label="הורדה" ${i === list.length - 1 ? 'disabled' : ''}>▼</button>
-        <button type="button" data-pin="${c.key}" class="pin" aria-pressed="${state.pinned === c.key}">${state.pinned === c.key ? 'מוצמד' : 'הצמדה'}</button>
+        <button type="button" data-pin="${c.key}" class="ipc-pin" aria-pressed="${state.pinned === c.key}">${state.pinned === c.key ? 'מוצמד' : 'הצמדה'}</button>
       </div></li>`;
   }).join('');
 }
@@ -286,14 +318,27 @@ $('conclusions').onclick = e => {
   if (mv) { const i = +mv.dataset.move, j = i + +mv.dataset.dir; [state.order[i], state.order[j]] = [state.order[j], state.order[i]]; render(); }
   if (pn) { state.pinned = pn.dataset.pin; render(); }
 };
-$('capture').onclick = () => { state.capture = true; document.body.classList.add('capture'); window.scrollTo(0, 0); };
-$('exitCapture').onclick = () => { state.capture = false; document.body.classList.remove('capture'); };
+function setCapture(on) {
+  state.capture = on;
+  document.body.classList.toggle('ipi-capture', on);
+  document.querySelectorAll('.ipc-off').forEach(e => e.classList.remove('ipc-off'));
+  document.querySelectorAll('.ipc-keep').forEach(e => e.classList.remove('ipc-keep'));
+  if (on) for (let n = root; n.parentElement && n !== document.body; n = n.parentElement) {
+    for (const sib of n.parentElement.children) if (sib !== n && sib.tagName !== 'SCRIPT') sib.classList.add('ipc-off');
+    if (n !== root) n.classList.add('ipc-keep');
+  }
+  if (on) window.scrollTo(0, 0); else root.scrollIntoView();
+}
+$('capture').onclick = () => setCapture(true);
+$('exitCapture').onclick = () => setCapture(false);
+// Follow the main metric menu.
+document.getElementById('choices')?.addEventListener('change', () => { setMetric(selectedMetricName()); render(); });
 
-// Deep-link support for testing and sharing: ?pm=netanyahu&min=bengvir&from=2008&to=2025&capture=1
+setMetric(selectedMetricName());
 for (const k of ['from', 'to']) if (params.get(k) && years.includes(+params.get(k))) state[k] = +params.get(k);
 $('from').value = state.from; $('to').value = state.to;
 fillPeople();
 for (const k of ['pm', 'min']) if (params.get(k) && PEOPLE[params.get(k)]?.office === k) { state[k] = params.get(k); pinFirst(state[k]); }
-if (params.get('capture') === '1') { state.capture = true; document.body.classList.add('capture'); }
 render();
+if (params.get('capture') === '1') setCapture(true);
 })();
