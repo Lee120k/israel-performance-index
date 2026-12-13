@@ -46,3 +46,6 @@ for(const [name,start,values,table] of [["רצח נשים",2015,[28,28,21,29,17,
 
 // Independently inspected CBS Statistical Abstract 2024, p.218.
 for(const m of data){if(m[0]==='קורבנות רצח')m[2]=[];if(m[0]==='רצח נשים'){m[1]=2019;m[2]=[17,29,27,22,32];metricMeta[m[0]]={source:'https://www.cbs.gov.il/he/publications/DocLib/2024/shnaton2024.pdf#page=218',sourceName:'הלמ״ס, שנתון סטטיסטי 2024 (נתוני משטרה)',table:'נשים קורבנות רצח לפי קרבה לחשוד',notes:'עמוד 218, סך הכל, 2019–2023.',direction:'lower',status:'source_matched'};}}
+
+// Verified 2026-12-13 against CBS release 23.11.2026 p.3, police data; 2026 partial excluded.
+for(const [name,start,values] of [["רצח נשים",2015,[28,28,21,29,17,29,27,22,32,35,46]],["קורבנות רצח",2024,[286,307]]]){const m=data.find(m=>m[0]===name);if(m){m[1]=start;m[2]=values;m[3]='קורבנות';}else data.push([name,start,values,'קורבנות']);metricMeta[name]={source:"https://www.cbs.gov.il/he/mediarelease/DocLib/2026/374/18_26_374b.pdf#page=3",sourceName:'הלמ״ס, נתוני משטרת ישראל',table:name==='רצח נשים'?'תרשים 1, עמוד 3':'עמוד 3, קרבנות רצח',notes:'פרסום 23.11.2026; אימות מול המקור 13.12.2026. שנים מלאות בלבד.',direction:'lower',status:'source_matched'};}
