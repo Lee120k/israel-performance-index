@@ -158,7 +158,7 @@ function openSources(){
  const list=document.createElement('ul');sourceDialog.append(list);
  m[2].forEach((v,i)=>{if(!Number.isFinite(v))return;const li=document.createElement('li');li.textContent=(m[1]+i)+' | '+fmt(v)+' '+m[3]+' ';const o=meta.observations?.find(o=>o.year===m[1]+i);const url=o?.source||meta.source;if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='מקור '+(o?.table||meta.table||'');li.append(a);}list.append(li);});
  if(!list.children.length)add('p','אין תצפיות זמינות.');
- add('h4','נתונים חסרים');
+ add('h4','נתונים מתמלאים');
  const start=meta.coverageStart??2008,end=meta.coverageEnd??new Date().getFullYear()-1;
  const missing=Array.from({length:Math.max(0,end-start+1)},(_,i)=>start+i).filter(y=>!Number.isFinite(m[2][y-m[1]]));
  add('p',missing.length?missing.join(', '):'אין פערי שנים בטווח הבדיקה.');
@@ -196,10 +196,10 @@ function renderPublicInformation(){
  const end=new Date().getFullYear()-1;
  const missing=Array.from({length:Math.max(0,end-start+1)},(_,i)=>start+i).filter(y=>!years.includes(y));
  const h=document.createElement('h3');h.textContent='סטטוס מידע לציבור';publicInfoPanel.append(h);
- const p=document.createElement('p');p.textContent=years.length?'נתון אחרון שאותר: '+Math.max(...years)+'. '+(missing.length?'נתונים חלקיים.':'כיסוי שנים קיים; נדרש אימות מקור ועדכניות.'):'נתונים מתמלאים';publicInfoPanel.append(p);
+ const p=document.createElement('p');p.textContent=years.length?'נתון אחרון שאותר: '+Math.max(...years)+'. '+(missing.length?'נתונים מתמלאים.':'כיסוי שנים קיים; נדרש אימות מקור ועדכניות.'):'נתונים מתמלאים';publicInfoPanel.append(p);
  if(!missing.length&&years.length)return;
  const title=document.createElement('strong');title.textContent='זכות הציבור לדעת';publicInfoPanel.append(title);
- const intro=document.createElement('p');intro.textContent='המידע במדד זה חסר או חלקי. הצטרפו לדרישה להנגשת הנתונים הרשמיים לציבור הרחב.';publicInfoPanel.append(intro);
+ const intro=document.createElement('p');intro.textContent='נתונים מתמלאים. הצטרפו לדרישה להנגשת הנתונים הרשמיים לציבור הרחב.';publicInfoPanel.append(intro);
  const button=document.createElement('button');button.type='button';button.textContent='הצבע לדרוש את המידע';publicInfoPanel.append(button);
  const details=document.createElement('div');details.hidden=true;details.style.cssText='padding:10px 0;max-width:480px';publicInfoPanel.append(details);
  button.setAttribute('aria-expanded','false');button.onclick=()=>{details.hidden=!details.hidden;button.setAttribute('aria-expanded',String(!details.hidden));};
