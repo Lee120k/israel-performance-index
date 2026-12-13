@@ -55,3 +55,6 @@ Separate event, unit and source definition from population, sex, age, geography,
 
 ## Data-first default (founder override)
 On initial load, metric change and reset, clear minister and government restrictions and show all existing observations. Chart bounds follow actual observations. Explicit subsequent filters may show missing data. News rendering must refresh on every metric change, deduplicate URLs, and remain independent of chart availability. Verify article titles, dates, URLs and relevance before publication. Test switching metrics after restrictive filters and opening expanded chart.
+
+## Default coverage and contextual news
+On initial load, metric change and reset, use first and last finite observations of the selected series and clear stale minister/government selections. Explicit subsequent filters remain effective. News rendering must not depend on chart availability; use explicit series identifiers, deduplicate URLs and verify article metadata independently. This supersedes preserving date filters on metric switch.
