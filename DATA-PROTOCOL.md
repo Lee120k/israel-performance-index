@@ -49,3 +49,6 @@ Use concise factual source-aligned descriptions of the measured event and unit. 
 
 ## Publisher logos: pre-public-launch gate
 Verify publisher logo usage rights and required permissions before public launch. Track internally alongside portrait rights; do not treat this as a blocker to private development or repeat it in routine progress reports. Replace or remove logos without confirmed rights before public launch.
+
+## Mandatory taxonomy gate
+Separate event, unit and source definition from population, sex, age, geography, relationship and setting dimensions. Preserve original series identifiers. Group related series without implying equivalence or additivity; do not combine incompatible offense definitions. Audit every active series against METRIC-AUDIT.md before closing its definition task. Never infer unavailable intersections. Maintain one selected series and no duplicate controls. Record unresolved definitions in WORK-LOG.md.
