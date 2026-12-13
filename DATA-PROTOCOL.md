@@ -52,3 +52,6 @@ Verify publisher logo usage rights and required permissions before public launch
 
 ## Mandatory taxonomy gate
 Separate event, unit and source definition from population, sex, age, geography, relationship and setting dimensions. Preserve original series identifiers. Group related series without implying equivalence or additivity; do not combine incompatible offense definitions. Audit every active series against METRIC-AUDIT.md before closing its definition task. Never infer unavailable intersections. Maintain one selected series and no duplicate controls. Record unresolved definitions in WORK-LOG.md.
+
+## Data-first default (founder override)
+On initial load, metric change and reset, clear minister and government restrictions and show all existing observations. Chart bounds follow actual observations. Explicit subsequent filters may show missing data. News rendering must refresh on every metric change, deduplicate URLs, and remain independent of chart availability. Verify article titles, dates, URLs and relevance before publication. Test switching metrics after restrictive filters and opening expanded chart.
