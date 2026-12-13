@@ -113,3 +113,9 @@
 - [ ] אירועי ירי: אימות הגדרת מקור, יחידה, אוכלוסייה והתאמה למשפחת אירועי ירי.
 - [ ] תחושת ביטחון אישי: אימות הגדרת מקור, יחידה, אוכלוסייה והתאמה למשפחת תחושת ביטחון אישי.
 - [ ] חשש מפשיעה: אימות הגדרת מקור, יחידה, אוכלוסייה והתאמה למשפחת חשש מפשיעה.
+
+## 2026-12-13 — Source verification
+- Verified Ynet https://www.ynet.co.il/news/article/hjuaekowlx headline, publication date 2025-07-31 and relevance to Arab female homicide and minor homicide. Context only.
+- Open discrepancy: article reports 20 Arab female victims in 2024 versus 18 in existing series; no numerical change pending primary-source inspection.
+- Knesset PDF 25_cs_mmm_6971798 and CBS PDF 18_26_374b could not be opened; total homicide discrepancy 282 vs 286 remains unresolved. No source verification claimed.
+- Browser QA remains open.
