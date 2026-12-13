@@ -57,3 +57,20 @@ for(const [name,start,values,source,table] of [['רצח נשים',2015,[28,28,21
 
 // Official interministerial report, p.8, single consistent police series; preserve prior source in metadata.
 {const name='רצח בחברה הערבית',m=data.find(x=>x[0]===name),previous={...metricMeta[name],start:m[1],values:[...m[2]]},source='https://www.gov.il/BlobFolder/reports/crime-in-arab-society-report/he/crime-in-arab-society-report.pdf#page=8',values=[109,126,109,234,224,239];m[1]=2020;m[2]=values;metricMeta[name]={...metricMeta[name],source,sourceName:'דוח צוות בין־משרדי, נתוני משטרת ישראל',table:'עמוד 8, שורת קורבנות רצח במגזר הערבי',notes:'סדרה אחידה 2020–2025. מקור הכנסת הקודם מציג 236 ו-241 בשנים 2023 ו-2025; סיבת ההבדל לא אומתה. אין לערבב גרסאות.',previous,reviewDate:'2026-12-13',observations:values.map((value,i)=>({year:2020+i,value,unit:'קורבנות',source,page:8,table:'קורבנות רצח במגזר הערבי',reviewDate:'2026-12-13'}))};}
+
+// Historical official observations; preserve existing overlapping values pending founder resolution.
+{
+const historical=[
+['גניבות מתוך רכב',2014,[14385,13523,12735,13009,10913,10434],'https://www.gov.il/BlobFolder/reports/police_statistical_2023/he/שנתון%20נגישות%20-%20מונגש%20(1).pdf#page=38',38],
+['פריצות לבתים',2014,[22485,20107,18500,17607,14060,12200],'https://www.gov.il/BlobFolder/reports/police_statistical_2023/he/שנתון%20נגישות%20-%20מונגש%20(1).pdf#page=38',38],
+['פריצות לבתי עסק ומוסדות',2014,[6782,6598,6515,5737,5678,5413],'https://www.gov.il/BlobFolder/reports/police_statistical_2023/he/שנתון%20נגישות%20-%20מונגש%20(1).pdf#page=38',38]
+];
+for(const [name,start,values,source,page] of historical){
+ const m=data.find(x=>x[0]===name); if(!m)continue;
+ const oldStart=m[1], oldValues=m[2], meta=metricMeta[name], first=Math.min(start,oldStart);
+ const observations=values.map((value,i)=>({year:start+i,value,unit:'תיקים',source,page,table:page===38?'1.31b':'תרשים',reviewDate:'2026-12-13'}));
+ const merged=Array.from({length:oldStart+oldValues.length-first},(_,i)=>{const y=first+i;return y>=oldStart?oldValues[y-oldStart]:y>=start&&y<start+values.length?values[y-start]:null;});
+ m[1]=first;m[2]=merged;
+ metricMeta[name]={...meta,notes:meta.notes+'; נתונים היסטוריים משנתונים קודמים, פערים נשמרו. '+source,observations:[...observations,...(meta.observations||[]).map(o=>({...o,source:o.source||meta.source}))]};
+}
+}
