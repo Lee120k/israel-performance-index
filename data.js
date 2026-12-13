@@ -30,3 +30,6 @@ data.push(["קורבנות רצח בחברה הערבית (נשים)",2015,[14,1
 
 // Primary police yearbook tables inspected 2026-12-13.
 for(const [name,start,values,unit,table] of [["עבירות רכוש לנפש",2015,[17.7,16.8,15.9,14.3,13.3,11.5,12.4,13.1,13.2,12.2],"לאלף תושבים","1.6"],["גניבות רכב",2020,[9779,13782,18356,22306,21491],"תיקים","1.7"],["פריצות לבתים",2020,[8784,8614,8608,7771,5986],"תיקים","1.7"],["גניבות מתוך רכב",2020,[8700,8471,9936,10282,10395],"תיקים","1.7"]]){const i=data.findIndex(m=>m[0]===name);if(i>=0)data[i]=[name,start,values,unit];else data.push([name,start,values,unit]);metricMeta[name]={source:"https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=23",table,notes:'נתוני שנתון משטרת ישראל 2024; תיקים שנפתחו ולא אומדן שכיחות בפועל. שיעור רכוש לפי מרשם התושבים.',direction:'neutral',status:'source_matched',reviewDate:'2026-12-13',observations:values.map((value,i)=>({year:start+i,value,unit,table,page:23}))};}
+
+// Approved display direction for recorded property crime trends.
+for(const name of ['עבירות רכוש לנפש','גניבות רכב','פריצות לבתים','גניבות מתוך רכב'])if(metricMeta[name])metricMeta[name].direction='lower';
