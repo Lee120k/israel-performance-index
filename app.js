@@ -41,3 +41,35 @@ function availableCoverage(m){const ys=(m?.[2]||[]).flatMap((v,i)=>Number.isFini
 function resetMetricCoverage(){period=null;ministerMode='all';const m=data[+$('choices').querySelector('input:checked')?.value];const range=availableCoverage(m)||[earliestYear,latestYear];$('from').value=range[0];$('to').value=range[1];document.querySelectorAll('[data-g]').forEach(e=>{e.checked=true;e.disabled=false;});syncGovernmentFilter();draw();}
 const coverageDraw=draw;draw=function(){coverageDraw();const m=data[+$('choices').querySelector('input:checked')?.value];let section=$('ipi-news');if(!section){section=document.createElement('section');section.id='ipi-news';$('context').append(section);}const existing=new Set([...section.querySelectorAll('a[href]')].map(a=>a.href));const key=d=>d.includes('.')?d.split('.').reverse().join(''):d+'0000';for(const item of metricNews.filter(a=>a.names.includes(m?.[0])).sort((a,b)=>key(b.date).localeCompare(key(a.date)))){if(existing.has(item.url))continue;existing.add(item.url);const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;padding:14px;border:1px solid #ddd;border-radius:8px;margin:8px 0;color:inherit;text-decoration:none;overflow-wrap:anywhere';const img=document.createElement('img');img.src='https://www.google.com/s2/favicons?sz=64&domain='+encodeURIComponent(new URL(item.url).hostname);img.width=32;img.height=32;img.alt=item.publisher;const meta=document.createElement('small');meta.textContent=item.publisher+' • '+item.date;const title=document.createElement('div');title.textContent=item.title;title.style.fontWeight='700';a.append(img,meta,title);section.append(a);}section.hidden=!section.querySelector('a[href]');if(!section.hidden&&!section.querySelector('h3')){const h=document.createElement('h3');h.textContent='כתבות לקריאה נוספת';section.prepend(h);}};
 $('choices').onchange=resetMetricCoverage;$('reset').onclick=resetMetricCoverage;resetMetricCoverage();
+
+ // Prime minister timeline: annual observations are attributable only for full calendar years.
+ const pmTerms=[['אהוד אולמרט','2006-05-04','2009-03-31'],['בנימין נתניהו','2009-03-31','2021-06-13'],['נפתלי בנט','2021-06-13','2022-07-01'],['יאיר לפיד','2022-07-01','2022-12-29'],['בנימין נתניהו','2022-12-29',null]];
+ function renderPM(){
+ const m=data[+$('choices').querySelector('input:checked')?.value];
+ const a=+$('from').value,b=+$('to').value;
+ const chosen=[...document.querySelectorAll('[data-g]:checked')].map(e=>govs[+e.dataset.g]);
+ const pts=(m?.[2]||[]).map((v,i)=>[m[1]+i,v]).filter(([y,v])=>Number.isFinite(v)&&y>=a&&y<=b&&chosen.some(g=>y>=g[1]&&y<=g[2]));
+ const svg=$('chart');svg.setAttribute('viewBox','0 0 760 395');
+ const lo=pts[0]?.[0]??a,hi=pts.at(-1)?.[0]??b;
+ const cutoff='2026-01-01'; // last completed year boundary; subsequent tenure not verified
+ const yr=d=>{const t=new Date(d+'T00:00:00Z'),y=t.getUTCFullYear();return y+(t-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1));};
+ const x=y=>90+(y-lo)*620/Math.max(1,hi-lo+1);
+ const box=document.createElement('section');box.id='pm-summary';
+ const h=document.createElement('h3');h.textContent='סיכום לפי ראש ממשלה';box.append(h);
+ const note=document.createElement('p');note.textContent='הסיכום כולל רק שנים קלנדריות מלאות בתוך הכהונה ובטווח הנבחר. שנות מעבר ותקופות ללא נתונים אינן מיוחסות לראש ממשלה. אין בכך קביעה של אחריות סיבתית.';box.append(note);
+ let markup='<text x="80" y="350" text-anchor="end" font-size="11">ראש ממשלה</text>';
+ for(const [name,start,end] of pmTerms){
+ const stop=end||cutoff;const l=Math.max(lo,yr(start)),r=Math.min(hi+1,yr(stop));if(r<=l)continue;
+ markup+='<g><rect x="'+x(l)+'" y="332" width="'+(x(r)-x(l))+'" height="26" fill="#e2e8f0" stroke="white"/><title>'+name+' | '+start+' – '+(end||'סיום לא אומת')+'</title></g>';
+ if(x(r)-x(l)>65)markup+='<text x="'+((x(l)+x(r))/2)+'" y="349" text-anchor="middle" font-size="11">'+name.split(' ').at(-1)+'</text>';
+ const p=pts.filter(([y])=>start<=y+'-01-01'&&stop>=(y+1)+'-01-01');
+ const line=document.createElement('p');const strong=document.createElement('strong');strong.textContent=name+' ('+start+' – '+(end||'סיום לא אומת')+'): ';line.append(strong);
+ if(!p.length)line.append('אין נתונים לשנים מלאות בטווח.');
+ else{const f=p[0],z=p.at(-1),sum=p.reduce((s,q)=>s+q[1],0);line.append('שנים זמינות: '+p.map(q=>q[0]).join(', ')+' | ממוצע שנתי: '+fmt(sum/p.length)+' '+m[3]+(p.length>1?' | שינוי: '+fmt(z[1]-f[1])+(f[1]!==0?' ('+formatPercent((z[1]-f[1])/f[1]*100)+')':''):'')+(['תיקים','קורבנות','תלונות','מקרים','בקשות'].includes(m[3])?' | סך בשנים הזמינות: '+fmt(sum):''));}box.append(line);
+ }
+ svg.insertAdjacentHTML('beforeend',markup);
+ $('context').querySelector('#pm-summary')?.remove();const table=$('context').querySelector('table');if(table)table.after(box);else $('context').prepend(box);
+ }
+ const pmDraw=draw;draw=function(){pmDraw();renderPM();};draw();
+ const pmModalRender=renderModal;renderModal=function(){pmModalRender();const copy=$('pm-summary')?.cloneNode(true);if(copy){copy.removeAttribute('id');performance.append(copy);}};slider.oninput=renderModal;
+ 
