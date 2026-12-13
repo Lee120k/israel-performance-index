@@ -186,3 +186,5 @@ Inline analysis release f302ac31906f2fa1342cd730655d609514e8e183: full width cha
 13.12.2026: bde41eb branded capture dialog, navy/gold header, portraits before title, legend, conclusion card, source footer. Syntax passed; browser visual QA pending.
 
 13.12.2026: Founder rejected navigation redesign; 9ca562e reverted it. 9bb0a71 restored original 16 national category labels from prior project discussion; only crime active, other categories explicitly unfinished. Mandatory pre-change backup branch, no unrelated edits or taxonomy changes without explicit approval. Backup: backup/2026-12-13-before-category-restore.
+
+13.12.2026: Approved public information status and disabled vote preview implemented in app.js; syntax passed. No personal data collection, backend, email verification or public counter. No production promotion requested because visual QA outstanding. Metric merges pending official compatible aggregate. Protocol and Platform Status updated. Backup backup/2026-12-13-before-transparency-vote.
