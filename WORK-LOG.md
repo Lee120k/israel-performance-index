@@ -249,3 +249,7 @@ One portrait per person, government portrait dimensions, name, each recorded ten
 - Collect in backlog only; no UI implementation or deployment requested in this turn. Exact sizes and colors not yet specified.
 
 - Additional founder UI feedback: in each government identity group, all portraits including the prime minister must have identical dimensions. Distinguish the prime minister with a frame, not a larger portrait. Above each group display the government name/number and its tenure dates. Preserve approved compact dates, cumulative tenure and existing palette. Pending implementation.
+
+
+## Founder UI feedback: unified metric navigation (pending)
+Replace the mixed navigation presentations (life-domain tile grid, separate upper/lower category blocks and inconsistent accordion styles) with one consistent compact RTL accordion, matching the middle section shown in founder screenshots. Each category occupies one line with a disclosure chevron; expanding it reveals its nested subcategories/metrics using the same visual language. Remove redundant navigation blocks and headings, not the underlying categories or metrics. Preserve selection behavior and the approved נתונים מתמלאים status. Collect only; no implementation requested in this turn.
