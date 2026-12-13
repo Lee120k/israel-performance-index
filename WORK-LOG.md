@@ -172,3 +172,5 @@ Inline analysis release f302ac31906f2fa1342cd730655d609514e8e183: full width cha
 13.12.2026 99792d99c02750bbd506a7746babb2eaa83d8a5f: responsive portraits, tenure duration and missing-date labels, grouped PM selection, pinned conclusions, government vertical scroll and circular selection. Katz Jan–Mar 2025 corroborated by decisions 2699/2894 and court judgment. Full tenure audit and browser QA outstanding. Syntax passed.
 
 13.12.2026 5273f8f6d4028d0410cc24701520952db2c45de2: fixed portrait loop block scope ReferenceError interrupting inline analysis; guarded news collection shape. Syntax passed; browser QA outstanding.
+
+13.12.2026 21199daf87b121d6b785cc0fa64f25d044b4979a: compact source dialog, gold selected-term overlays, enlarged screenshot view with portraits and pinned/default conclusion. Syntax passed; browser QA outstanding. Branding uses text wordmark.
