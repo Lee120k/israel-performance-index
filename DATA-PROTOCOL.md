@@ -62,3 +62,6 @@ On initial load, metric change and reset, use first and last finite observations
 ## Knowledge management and handoff (mandatory)
 Platform Status: https://docs.google.com/document/d/1x59xqdy_XvaLTu0vHQwJi8v4H55Pjiq6PMdFLgiTAUE/edit
 Read this living index and canonical repository files at the start of each iteration. Update the existing Platform Status in place and WORK-LOG.md before closing each iteration, recording actual evidence, coverage, verification status, commit/deployment, QA, blockers and next action. Do not duplicate canonical files in Drive. Distinguish populated series from validated and closed metrics. Check revisions and concurrent work. Daily reporting is read-only. Complete crime before moving to another category, unless founder explicitly changes priority.
+
+## Interactive execution handoff
+End every interactive execution-chat response with a functional GO button submitting the specific next execution instruction as a new user turn. Do not substitute a website link or decorative text. If unsupported by the interface, disclose and provide a copyable instruction. Never stop executable work merely to offer GO. Include the production URL separately.
