@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "coverageRequested": [
+    2008,
+    2026
+  ],
+  "sourceYear": 2024,
+  "notes": "Transcribed from official yearbook indexed tables; not a complete historical dataset. Table 1.12b contains apparent transcription inconsistencies for other categories; excluded pending PDF verification. Counts are not per capita or prevalence.",
+  "series": [
+    {
+      "name": "כלל תיקי חקירה",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=20",
+      "table": "1.1",
+      "observations": [
+        {
+          "year": 2020,
+          "value": 285565
+        },
+        {
+          "year": 2021,
+          "value": 303471
+        },
+        {
+          "year": 2022,
+          "value": 302651
+        },
+        {
+          "year": 2023,
+          "value": 302386
+        },
+        {
+          "year": 2024,
+          "value": 287380
+        }
+      ]
+    },
+    {
+      "name": "עבירות פע״ר",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=26",
+      "table": "1.12 א",
+      "observations": [
+        {
+          "year": 2015,
+          "value": 56509
+        },
+        {
+          "year": 2016,
+          "value": 53683
+        },
+        {
+          "year": 2017,
+          "value": 49016
+        },
+        {
+          "year": 2018,
+          "value": 41566
+        },
+        {
+          "year": 2019,
+          "value": 38652
+        },
+        {
+          "year": 2020,
+          "value": 31578
+        },
+        {
+          "year": 2021,
+          "value": 34919
+        },
+        {
+          "year": 2022,
+          "value": 41454
+        },
+        {
+          "year": 2023,
+          "value": 44662
+        },
+        {
+          "year": 2024,
+          "value": 41797
+        }
+      ]
+    },
+    {
+      "name": "גניבה מתוך רכב",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=26",
+      "table": "1.12 ב",
+      "observations": [
+        {
+          "year": 2015,
+          "value": 13523
+        },
+        {
+          "year": 2016,
+          "value": 12735
+        },
+        {
+          "year": 2017,
+          "value": 13007
+        },
+        {
+          "year": 2018,
+          "value": 10912
+        },
+        {
+          "year": 2019,
+          "value": 10433
+        },
+        {
+          "year": 2020,
+          "value": 8700
+        },
+        {
+          "year": 2021,
+          "value": 8471
+        },
+        {
+          "year": 2022,
+          "value": 9936
+        },
+        {
+          "year": 2023,
+          "value": 10282
+        },
+        {
+          "year": 2024,
+          "value": 10395
+        }
+      ]
+    },
+    {
+      "name": "גניבה ושימוש ברכב ללא רשות",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=61",
+      "table": "1.66",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 22306
+        },
+        {
+          "year": 2024,
+          "value": 21491
+        }
+      ]
+    },
+    {
+      "name": "תקיפה (למעט עובדי ציבור)",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=61",
+      "table": "1.66",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 49715
+        },
+        {
+          "year": 2024,
+          "value": 48949
+        }
+      ]
+    },
+    {
+      "name": "איומים",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=61",
+      "table": "1.66",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 55697
+        },
+        {
+          "year": 2024,
+          "value": 51858
+        }
+      ]
+    },
+    {
+      "name": "גניבות אחרות",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=61",
+      "table": "1.66",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 42599
+        },
+        {
+          "year": 2024,
+          "value": 39395
+        }
+      ]
+    },
+    {
+      "name": "גרימת נזק לרכוש",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=61",
+      "table": "1.66",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 30919
+        },
+        {
+          "year": 2024,
+          "value": 30488
+        }
+      ]
+    },
+    {
+      "name": "תיקי רכוש",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=10",
+      "table": "תקציר",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 129011
+        },
+        {
+          "year": 2024,
+          "value": 122126
+        }
+      ]
+    },
+    {
+      "name": "פשיעה חקלאית",
+      "unit": "תיקים",
+      "direction": "lower",
+      "status": "source_matched",
+      "source": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון%20סטטיסטי%202024%20משטרת%20ישראל%20מונגש.pdf#page=10",
+      "table": "תקציר",
+      "observations": [
+        {
+          "year": 2023,
+          "value": 724
+        },
+        {
+          "year": 2024,
+          "value": 742
+        }
+      ]
+    }
+  ]
+}
