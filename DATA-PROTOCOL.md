@@ -94,3 +94,6 @@ Founder approved 2026-12-13: PM portrait/name on right of minister; selectable P
 
 ## Founder execution priority 2026-12-13
 Bulk extraction and immediate integration of eligible official observations. Isolate conflicting observations only; never block unrelated series. Measure net new live observations and coverage, not searches or log entries. Preserve design; QA and deploy approved data changes. Ask founder on unresolved conflicting values.
+
+## Founder QA timing override 2026-12-13
+Full functional and visual QA is deferred to the end of the work phase, not after each incremental change. Keep basic deployment integrity checks and record outstanding QA. Do not block incremental deployment on full QA.
