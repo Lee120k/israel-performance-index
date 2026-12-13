@@ -21,3 +21,9 @@
 #choices label.metric-item input{flex-shrink:0;margin:2px 0 0;accent-color:#10263e}
 #choices label.metric-item:has(input:checked){color:#10263e;font-weight:600}
 #choices button:focus-visible{outline:2px solid #b58a43;outline-offset:3px}
+
+/* Isolate metric controls from dashboard chart and panel rules. */
+#choices .metric-group{margin:0;box-shadow:none;border:0;border-bottom:1px solid #e8ebef;padding:4px 0;width:100%;box-sizing:border-box}
+#choices .metric-group-toggle svg{width:16px;height:16px;min-width:16px;max-width:16px;flex:0 0 16px;overflow:hidden;display:block}
+#choices .metric-group-toggle{min-height:36px;line-height:1.4;white-space:normal}
+#choices .metric-group-toggle span{flex:1;min-width:0}
