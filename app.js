@@ -179,3 +179,30 @@ const compactRoles=document.createElement('style');compactRoles.textContent='.ip
 
 
 const alignmentFix=document.createElement('style');alignmentFix.textContent='.ipi-tenure-stack>div{direction:rtl!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:3px 8px!important;margin:0 0 6px!important;padding:0!important}.ipi-tenure-label{grid-column:1/-1!important;margin:0!important;padding:0!important;text-align:right!important}.ipi-tenure-track{direction:rtl!important;grid-column:1!important;justify-content:flex-start!important;justify-self:stretch!important;align-items:center!important;flex-wrap:wrap!important;gap:5px!important;margin:0!important;padding:0!important}.ipi-role-reset{grid-column:2!important;justify-self:end!important;align-self:center!important;margin:0!important;min-width:0!important;max-width:100%!important}.ipi-tenure-segment{flex:0 0 auto!important;width:36px!important;max-width:36px!important;padding:0!important}.ipi-tenure-segment img{width:36px!important;height:45px!important}.ipi-choice-dot{width:10px!important;height:10px!important}';document.head.append(alignmentFix);
+
+/* Approved public information status and non-collecting vote preview. */
+const publicInfoPanel=document.createElement('section');
+publicInfoPanel.id='ipi-public-information';
+publicInfoPanel.style.cssText='border-top:1px solid #d5dee7;margin-top:16px;padding:12px 0;text-align:right';
+mainTrend.append(publicInfoPanel);
+function renderPublicInformation(){
+ publicInfoPanel.replaceChildren();
+ const m=data[+$('choices').querySelector('input:checked')?.value];if(!m)return;
+ const years=m[2].flatMap((v,i)=>Number.isFinite(v)?[m[1]+i]:[]);
+ const start=['תחושת ביטחון אישי','חשש מפשיעה'].includes(m[0])?2014:2009;
+ const end=new Date().getFullYear()-1;
+ const missing=Array.from({length:Math.max(0,end-start+1)},(_,i)=>start+i).filter(y=>!years.includes(y));
+ const h=document.createElement('h3');h.textContent='סטטוס מידע לציבור';publicInfoPanel.append(h);
+ const p=document.createElement('p');p.textContent=years.length?'נתון אחרון שאותר: '+Math.max(...years)+'. '+(missing.length?'נתונים חלקיים.':'כיסוי שנים קיים; נדרש אימות מקור ועדכניות.'):'טרם אותרו נתונים זמינים במערכת.';publicInfoPanel.append(p);
+ if(!missing.length&&years.length)return;
+ const title=document.createElement('strong');title.textContent='זכות הציבור לדעת';publicInfoPanel.append(title);
+ const intro=document.createElement('p');intro.textContent='המידע במדד זה חסר או חלקי. הצטרפו לדרישה להנגשת הנתונים הרשמיים לציבור הרחב.';publicInfoPanel.append(intro);
+ const button=document.createElement('button');button.type='button';button.textContent='הצבע לדרוש את המידע';publicInfoPanel.append(button);
+ const details=document.createElement('div');details.hidden=true;details.style.cssText='padding:10px 0;max-width:480px';publicInfoPanel.append(details);
+ button.setAttribute('aria-expanded','false');button.onclick=()=>{details.hidden=!details.hidden;button.setAttribute('aria-expanded',String(!details.hidden));};
+ const notice=document.createElement('p');notice.textContent='המנגנון בהקמה. אין להזין פרטים בשלב זה; לא נאספות הצבעות.';details.append(notice);
+ for(const label of ['שם פרטי *','שם משפחה *','כתובת אימייל *','טלפון (רשות)']){const l=document.createElement('label');l.style.cssText='display:block;margin:8px 0';l.textContent=label;const input=document.createElement('input');input.disabled=true;input.style.cssText='display:block;width:100%;box-sizing:border-box';l.append(input);details.append(l);}
+ const consent=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.disabled=true;consent.append(check,' אני תומך בבקשה להנגשת נתוני מדד זה לציבור הרחב ומסכים לשימוש בפרטיי לצורך הבקשה בלבד.');details.append(consent);
+ const submit=document.createElement('button');submit.type='button';submit.disabled=true;submit.textContent='שליחת הצבעה';submit.style.display='block';details.append(submit);
+}
+const publicInfoBase=draw;draw=function(){publicInfoBase();renderPublicInformation();};draw();
