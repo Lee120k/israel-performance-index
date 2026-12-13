@@ -247,3 +247,5 @@ One portrait per person, government portrait dimensions, name, each recorded ten
 - Increase heading font size above the Prime Minister and responsible ministers sections (ראש הממשלה / השרים האחראים).
 - Apply colored backgrounds to both סמכות ואחריות buttons using the existing approved palette, with readable contrast.
 - Collect in backlog only; no UI implementation or deployment requested in this turn. Exact sizes and colors not yet specified.
+
+- Additional founder UI feedback: in each government identity group, all portraits including the prime minister must have identical dimensions. Distinguish the prime minister with a frame, not a larger portrait. Above each group display the government name/number and its tenure dates. Preserve approved compact dates, cumulative tenure and existing palette. Pending implementation.
