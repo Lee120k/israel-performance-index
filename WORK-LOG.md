@@ -267,3 +267,5 @@ Replace the mixed navigation presentations (life-domain tile grid, separate uppe
 - Selected-team heading: display the dynamic phrase אחראים לשפר את מדד [שם המדד] above the team, using the currently selected metric name. Pending implementation.
 
 - Keep the entire dynamic responsibility heading (אחראים לשפר את מדד + metric name) on one line, including mobile; use responsive font sizing without truncating the metric name. Pending implementation.
+
+- Final approved team design supersedes earlier heading: אחראים על מדד [שם המדד], large bold single line, right aligned. Align shared tenure line and compact team group to the right, PM first from right, equal portraits, balanced role/name typography and equally sized navy authority buttons with white text. Preserve gold PM frame. Pending implementation.
