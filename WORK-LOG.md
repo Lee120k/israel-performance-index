@@ -158,3 +158,5 @@ Commit f3e1621696ac3a38bbe8b16c40704ccfdcb02746 excludes transition years from e
 Founder correction a4ceb287605ef4d00dc409e7adfca1b7d53fceee: per-PM tenure portrait rows, narrative styling, neutral <=5% change, flatten homicide family. Syntax passed; browser QA deferred. Production dpl_HLLLzh2DjSKvinwmGyGCvJSPCPzv.
 
 Inline analysis release f302ac31906f2fa1342cd730655d609514e8e183: full width chart, tenure rows and filters above, collapsed conclusions, sources and news below, right alignment, old modal trigger hidden. Syntax passed; browser QA not performed. Production dpl_2FVTdEdSwFTNaidqbgSb4pCGnGBR.
+
+13.12.2026 ba38c8e4bcba7a37d4d1dcea8dd2241ca50cce3b: compact portraits, clear-all filter, partial label for missing annual observations 2008–current year. Arab homicide official interministerial report p8 https://www.gov.il/BlobFolder/reports/crime-in-arab-society-report/he/crime-in-arab-society-report.pdf#page=8 verified 2020–25 109,126,109,234,224,239; prior source preserved. Syntax passed; browser QA not performed. Deployment dpl_Bs3cxxr6A99Bx3TT9gTW43YzSZ1v.
