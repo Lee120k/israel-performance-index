@@ -265,3 +265,5 @@ Replace the mixed navigation presentations (life-domain tile grid, separate uppe
 - Append total shared tenure duration (years and months) at the end of the same team date line, calculated from verified overlapping dates, without counting gaps. Pending implementation.
 
 - Selected-team heading: display the dynamic phrase אחראים לשפר את מדד [שם המדד] above the team, using the currently selected metric name. Pending implementation.
+
+- Keep the entire dynamic responsibility heading (אחראים לשפר את מדד + metric name) on one line, including mobile; use responsive font sizing without truncating the metric name. Pending implementation.
