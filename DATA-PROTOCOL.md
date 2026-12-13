@@ -58,3 +58,7 @@ On initial load, metric change and reset, clear minister and government restrict
 
 ## Default coverage and contextual news
 On initial load, metric change and reset, use first and last finite observations of the selected series and clear stale minister/government selections. Explicit subsequent filters remain effective. News rendering must not depend on chart availability; use explicit series identifiers, deduplicate URLs and verify article metadata independently. This supersedes preserving date filters on metric switch.
+
+## Knowledge management and handoff (mandatory)
+Platform Status: https://docs.google.com/document/d/1x59xqdy_XvaLTu0vHQwJi8v4H55Pjiq6PMdFLgiTAUE/edit
+Read this living index and canonical repository files at the start of each iteration. Update the existing Platform Status in place and WORK-LOG.md before closing each iteration, recording actual evidence, coverage, verification status, commit/deployment, QA, blockers and next action. Do not duplicate canonical files in Drive. Distinguish populated series from validated and closed metrics. Check revisions and concurrent work. Daily reporting is read-only. Complete crime before moving to another category, unless founder explicitly changes priority.
