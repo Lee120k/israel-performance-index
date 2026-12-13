@@ -164,3 +164,5 @@ Inline analysis release f302ac31906f2fa1342cd730655d609514e8e183: full width cha
 13.12.2026 94fbf199a2783d70534855e349d0d572585755bb: compact news rows and inline minister tenure slider. Syntax passed; browser behavior not verified. Production deployment dpl_DVXtdi4KKprqjfMVZMabrGbSxqJJ requested.
 
 13.12.2026 69e13d03fe31367eb4b471e7444af2e7556d2531: top government selector hidden for compatibility, heading changed to year range, redundant help removed. Production dpl_DoZTDVTQRJbBZ8azYzXPTnntTQ6v; browser QA not performed.
+
+13.12.2026 932ad8ad306668459c25e448021ce2610ca37ddb: four approved UI fixes: larger portraits, compact numeric dates, aligned role headers, single-row year controls, read-only government list with four-row scroll. JS syntax passed; browser QA not performed. Deployment dpl_6T8jcGdnjfTFLJA5xYd3SCARWZHR.
