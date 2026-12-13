@@ -229,3 +229,6 @@ Founder approved official identifiable source with matching definition and year 
 
 ## 13.12.2026 — historical integration
 Committed 18 additional annual observations (2014–2019) for theft from vehicles, residential burglary, business/institution burglary, from police 2023 yearbook p38 table 1.31b. Commit aaacefc4958aa3aad052ad12bcecf377acfa3912; backup/pre-historical-integration-20261213. Readback confirmed blob 083767ca0d36bac9092bff06a157dea979e6ef2b. Existing 2020–24 values retained; source vintages differ. No design edits. Production Vercel checked: READY but still commit 0d09a6c78b4fe15f49352468f56b316f23007c8d; new deployment not confirmed. Runtime/visual QA not completed. Other series pending conflict resolution or source extraction; 18 committed, zero newly confirmed live.
+
+## Homicide extension 13.12.2026
+22 national observations 2000–2021 added from Knesset 6.12.2023 p8 https://fs.knesset.gov.il/globaldocs/MMM/721d72dd-37fe-ed11-815c-005056aa4246/2_721d72dd-37fe-ed11-815c-005056aa4246_11_20437.pdf#page=8 . 2022 conflict 147 vs 148, 2023 pending, existing 2024–25 retained. Earlier 1980–99 different methodology and gaps. Commit ef847614e864b1f3bdc280432190db0580f77596; staging dpl_BAkQ4YRz6bPDFWmhVDkF9ktApwKB initiated; runtime QA and production promotion not confirmed. No design edits.
