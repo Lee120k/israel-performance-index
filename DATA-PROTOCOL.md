@@ -15,3 +15,7 @@ All existing observations are quarantined pending independent inspection of the 
 
 ## Historical coverage (mandatory)
 Every metric starts at its earliest documented comparable observation, not an arbitrary project start year. Search archived publications and predecessor datasets. Record earliest known measurement date, earliest verified observation, latest observation, gaps, and methodology breaks separately. Never imply that the earliest verified observation is necessarily the first measurement. Preserve missing years and separate partial periods. The dashboard must automatically zoom to available observations and allow the full historical range, including years before 2008.
+
+
+## Binding source policy (supersedes earlier source exceptions)
+Publish statistical observations only from competent official public authorities or official international statistical institutions. Independent sources are excluded from statistical series and gap filling. Verify against original official publications. Missing or unverified observations remain unpublished.
