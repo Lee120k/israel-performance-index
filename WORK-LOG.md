@@ -180,3 +180,5 @@ Inline analysis release f302ac31906f2fa1342cd730655d609514e8e183: full width cha
 13.12.2026: d70b6b1 national homicide default and source gap disclosure; fa30895 global portrait selection, red pins, concentrated view button, news disclaimer and minimum 10 article target with gap count. Existing links not reverified; article acquisition and browser QA outstanding.
 
 13.12.2026: 7fa01a85 global graph hierarchy, move existing title and legend, portrait selector scroll to plot, separate centered role resets. Syntax checked; visual browser QA pending.
+
+13.12.2026: fcee877 annual attribution restricted to full tenure years; 2afe270 public navigation ten topics and professional drill-down using existing series, tables, sources and gaps. No synthetic totals. Topic default uses first available series, not necessarily aggregate; geographic data, export, comparisons, article completion and browser QA remain open.
