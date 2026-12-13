@@ -43,3 +43,6 @@ const propertyAbsoluteIndex=data.findIndex(m=>m[0]==='עבירות רכוש');if
 
 // CBS release 23 November 2026, page 3; full calendar years only.
 for(const [name,start,values,table] of [["רצח נשים",2015,[28,28,21,29,17,29,27,22,32,35,46],"תרשים 1"],["קורבנות רצח",2024,[286,307],"קרבנות רצח"]]){const i=data.findIndex(m=>m[0]===name);const row=[name,start,values,'קורבנות'];if(i<0)data.push(row);else data[i]=row;metricMeta[name]={source:"https://www.cbs.gov.il/he/mediarelease/DocLib/2026/374/18_26_374b.pdf#page=3",sourceName:'הלמ״ס, אלימות כלפי נשים בישראל 2026 (נתוני משטרה)',table,notes:'נתוני משטרת ישראל בפרסום הלמ״ס מ־23.11.2026, עמוד 3. שנים קלנדריות מלאות בלבד.',direction:'lower',status:'source_matched',reviewDate:'2026-12-13',observations:values.map((value,i)=>({year:start+i,value,unit:'קורבנות',table,page:3}))};}
+
+// Independently inspected CBS Statistical Abstract 2024, p.218.
+for(const m of data){if(m[0]==='קורבנות רצח')m[2]=[];if(m[0]==='רצח נשים'){m[1]=2019;m[2]=[17,29,27,22,32];metricMeta[m[0]]={source:'https://www.cbs.gov.il/he/publications/DocLib/2024/shnaton2024.pdf#page=218',sourceName:'הלמ״ס, שנתון סטטיסטי 2024 (נתוני משטרה)',table:'נשים קורבנות רצח לפי קרבה לחשוד',notes:'עמוד 218, סך הכל, 2019–2023.',direction:'lower',status:'source_matched'};}}
