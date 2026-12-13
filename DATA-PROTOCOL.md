@@ -2,7 +2,7 @@
 
 1. Define population, event, unit, denominator, geography, calendar period, responsible agencies and outcome/process/reporting classification before collecting.
 2. Prefer primary official sources; record URL, table/page, publication and extraction date, definition and revision. NGO series must be labelled and coverage checked.
-3. Search 2008 onward; use earliest comparable year, never fill gaps or merge different definitions. Partial years separate. Check chart values against original table and totals; flag discrepancies.
+3. Search the entire documented history, including before 2008; use earliest comparable year, never fill gaps or merge different definitions. Partial years separate. Check chart values against original table and totals; flag discrepancies.
 4. Normalize by matching exposed population when available. Counts of complaints, cases and victims are distinct; overlapping age groups must not be summed.
 5. Only validated outcome measures with defensible direction may use red/green. Reporting and enforcement proxies are neutral and excluded from aggregate performance scores. No causal attribution to governments from time trends; disclose confounders and policy lags.
 6. Display source, coverage, missing years, limitations and unit beside each chart. Short series remain supplementary; no extrapolation. Compare consistent periods and denominators.
@@ -12,3 +12,6 @@ Early childhood: complaints and investigations are reporting proxies, not preval
 
 ## Mandatory publication gate
 All existing observations are quarantined pending independent inspection of the original primary-source table. A URL or prior AI assertion is not verification. Require observation-level provenance, exact table cell, unit, period, reviewer and review date before release. Official and nonofficial series must be separately labelled; no nonofficial series may be presented as official. Missing values remain missing. Deployment readiness is not browser or data validation.
+
+## Historical coverage (mandatory)
+Every metric starts at its earliest documented comparable observation, not an arbitrary project start year. Search archived publications and predecessor datasets. Record earliest known measurement date, earliest verified observation, latest observation, gaps, and methodology breaks separately. Never imply that the earliest verified observation is necessarily the first measurement. Preserve missing years and separate partial periods. The dashboard must automatically zoom to available observations and allow the full historical range, including years before 2008.
