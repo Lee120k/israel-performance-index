@@ -110,3 +110,6 @@ One portrait per person, government portrait dimensions, name, each recorded ten
 
 ## Founder precedence rule — 2026-12-13
 The latest explicit founder instruction supersedes any conflicting earlier instruction. Nonconflicting requirements remain binding. Do not stop for clarification solely because a superseded instruction conflicts. Founder authorizes consolidated UI implementation and production release preserving all data; comprehensive QA deferred to end of Data First.
+
+## Canonical observation store (13.12.2026)
+`datasets/observations.json` is the single structured store of every numeric extraction: metric, category, year, value, unit, source URL, source name, table, page, status, live flag, origin, notes, alternatives and discrepancy %. It is rebuilt with `python3 scripts/build_observations.py` from data.js (live), the other files in datasets/, and the WORK-LOG extractions encoded in the script. Statuses: verified (original table checked visually), source_matched, pending (transcribed, not re-checked), conflict (differs from the live or another official value), rounded. Being logged in WORK-LOG is not verification. New research goes into the script's WORKLOG list (or a datasets/ file) and is rebuilt; WORK-LOG records only what changed.

@@ -307,3 +307,6 @@ Police 2024 p20 table 1.2 https://www.gov.il/BlobFolder/reports/police_statistic
 - QA performed (local headless Chromium, 390×700 and 1280×900): no JS runtime errors (only blocked external fonts/portraits), no horizontal overflow, 148/300 rendered, conclusion +155.8%. Not tested: filter/portrait interactions, capture mode, production page in browser (host unreachable from QA env).
 - Observed pre-existing UI issues, not changed: metric title year range renders 2025–2008 (RTL order); point label 148 overlapped by line. Screenshot First redesign not started in this release.
 - Platform Status doc not updated in this run.
+
+## 13.12.2026 — canonical observation store
+Built datasets/observations.json (scripts/build_observations.py, scripts/dump_live.js): 772 records — 214 live values from data.js (all matched), 98 from existing datasets/*.json, 474 WORK-LOG text extractions (homicide vintages, police 2016/2021/2023/2024 yearbook tables, MOPS 2011/2016, CBS pw55 and crime08, juvenile suspects table 1.12, suspect characteristics table 1.13). Status counts: source_matched 283, pending 317, conflict 162, rounded 10, verified 0. 91 metric-year groups have differing official values (mostly overlapping yearbook vintages; homicide 2022 147/148, 2024 282/286, 2025 307/308). No site code or data.js change; no deployment needed.
