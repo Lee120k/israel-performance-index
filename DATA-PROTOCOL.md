@@ -71,3 +71,6 @@ DESIGN LOCK — הוראת מייסד מחייבת: אין לשנות עיצוב
 
 ## Approved expanded view: PM and minister
 Founder approved 2026-12-13: PM portrait/name on right of minister; selectable PM tenure and minister tenure, full chart retained, selected interval highlighted, shared concise summary. Separate nonconsecutive PM terms. PM annual summary uses full calendar years only, with verified tenure boundaries; no causal attribution. No redundant long PM summary. Visual QA required before production.
+
+## שקיפות פערי מידע
+מדד חלקי מציג את כל התצפיות הזמינות עם סימון (חלקי). נתוני מקור מפרידים בין תצפיות קיימות לשנים חסרות, מקור וגוף מחזיק ככל שידוע, וסיבת חוסר רק אם אומתה. שנת דיווח שטרם הסתיימה אינה פער. יעד 2008 הוא יעד מחקר זמני עד אימות תחילת מדידה רשמית. פערי מידע ישמשו גם לתכנון משאבים וגיוס מימון; אין להסיק אי פרסום מחוסר איתור.
