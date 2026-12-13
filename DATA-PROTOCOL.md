@@ -19,3 +19,6 @@ Every metric starts at its earliest documented comparable observation, not an ar
 
 ## Binding source policy (supersedes earlier source exceptions)
 Publish statistical observations only from competent official public authorities or official international statistical institutions. Independent sources are excluded from statistical series and gap filling. Verify against original official publications. Missing or unverified observations remain unpublished.
+
+## Display priority
+Use official absolute counts as default where available. Retain population-normalized series as secondary comparisons. Never reconstruct counts from rounded rates. News is contextual only, not statistical evidence.
