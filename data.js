@@ -22,3 +22,6 @@ for(const r of [["תיקי חשד לאלימות במסגרות חינוך (גי
 // Publication gate: no observation is public until independently checked against the primary source.
 const publicationAudit = data.map(m=>({name:m[0],status:"pending_primary_source_review",observations:m[2].length}));
 for(const m of data){m[2]=[];}
+
+// Reviewed against published 2025 NGO chart, hosted by Knesset; not official police data.
+{const m=data.find(m=>m[0]==="קורבנות פשיעה קטלנית בחברה הערבית (נשים)");m[1]=2019;m[2]=[10,16,16,13,16,20,23];m[3]='קורבנות';metricMeta[m[0]]={source:"https://fs.knesset.gov.il/26/Committees/26_cs_bg_16562251.pdf#page=17",table:'תרשים נשים, עמוד 17 בקובץ',notes:'יוזמות אברהם, מקור עצמאי ולא נתוני משטרה. 2008–2018 ו-2026 חסרים. אין להסיק סיבתיות ממשלתית.',direction:'neutral',status:'source_matched'};}
