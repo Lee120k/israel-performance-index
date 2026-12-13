@@ -46,3 +46,6 @@ Categories are navigation accordions only, never bulk selectors. Exactly one ava
 
 ## Public metric descriptions
 Use concise factual source-aligned descriptions of the measured event and unit. Do not copy internal research notes into tooltips or add generic caveats about overlap or prevalence. Keep necessary source-specific distinctions and material limitations in methodology and provenance; do not mislabel cases as victims. Unverified data remains unpublished.
+
+## Publisher logos: pre-public-launch gate
+Verify publisher logo usage rights and required permissions before public launch. Track internally alongside portrait rights; do not treat this as a blocker to private development or repeat it in routine progress reports. Replace or remove logos without confirmed rights before public launch.
