@@ -1,0 +1,96 @@
+{
+  "name": "שיעור עבירות רכוש לאלף תושבים",
+  "status": "source_matched",
+  "sources": [
+    {
+      "years": [
+        2008,
+        2014
+      ],
+      "table": "1.30",
+      "url": "https://policemuseum.org.il/wp-content/uploads/2019/10/שנתון-סטטיסטי-2017.pdf#page=35"
+    },
+    {
+      "years": [
+        2015,
+        2024
+      ],
+      "table": "1.6",
+      "url": "https://www.gov.il/BlobFolder/reports/police_statistical_2024/he/שנתון סטטיסטי 2024 משטרת ישראל מונגש.pdf#page=23"
+    }
+  ],
+  "observations": [
+    {
+      "year": 2008,
+      "value": 29.2
+    },
+    {
+      "year": 2009,
+      "value": 27
+    },
+    {
+      "year": 2010,
+      "value": 23.8
+    },
+    {
+      "year": 2011,
+      "value": 22.7
+    },
+    {
+      "year": 2012,
+      "value": 21.8
+    },
+    {
+      "year": 2013,
+      "value": 20.9
+    },
+    {
+      "year": 2014,
+      "value": 18.8
+    },
+    {
+      "year": 2015,
+      "value": 17.7
+    },
+    {
+      "year": 2016,
+      "value": 16.8
+    },
+    {
+      "year": 2017,
+      "value": 15.9
+    },
+    {
+      "year": 2018,
+      "value": 14.3
+    },
+    {
+      "year": 2019,
+      "value": 13.3
+    },
+    {
+      "year": 2020,
+      "value": 11.5
+    },
+    {
+      "year": 2021,
+      "value": 12.4
+    },
+    {
+      "year": 2022,
+      "value": 13.1
+    },
+    {
+      "year": 2023,
+      "value": 13.2
+    },
+    {
+      "year": 2024,
+      "value": 12.2
+    }
+  ],
+  "missing": [
+    2025,
+    2026
+  ]
+}
