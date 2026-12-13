@@ -25,3 +25,9 @@ Use official absolute counts as default where available. Retain population-norma
 
 ## Public launch blocker: image rights
 - [ ] Verify every portrait's original file, author, commercial-use permission, license and required attribution. Replace or remove images without confirmed rights. Compact external-link overlays are provisional and not proof of license compliance.
+
+## Global dependent-filter standard and mandatory QA
+- Hide irrelevant options and reveal eligible options; synchronize selections with actual results.
+- Explicit year-range mode disables manual government selection; reset restores all governments and manual selection.
+- Metric selection must not silently overwrite the period.
+- Before release test initial state, boundary years, partial/full ranges, empty results, hidden selections, disabled controls, reset, switching modes, chart/list consistency, keyboard access, mobile/tablet/desktop and regression. Record actual results; deployment readiness is not QA.
