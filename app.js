@@ -71,16 +71,21 @@ function renderPMIdentity(t){
  const periodStart=+$('from').value,periodEnd=+$('to').value+1;
  const boundaries=['2006-05-04','2009-03-31','2013-03-18','2015-05-14','2020-05-17','2021-06-13','2022-12-29','2026-01-01'];
  const fraction=d=>{const z=new Date(d+'T00:00:00Z'),y=z.getUTCFullYear();return y+(z-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))};
+ const grouped=new Map();
  for(const input of document.querySelectorAll('[data-g]:checked')){
  const gi=+input.dataset.g;if(!boundaries[gi+1])continue;
  const lo=Math.max(periodStart,fraction(boundaries[gi])),hi=Math.min(periodEnd,fraction(boundaries[gi+1]));if(lo>=hi)continue;
  const pairs=pms.map(p=>({p,qs:mins.filter(q=>{const x=tenureBounds(p),y=tenureBounds(q);return Math.max(lo,x[0],y[0])<Math.min(hi,x[1],y[1])})})).filter(x=>x.qs.length);
  if(!pairs.length)continue;
+ for(const {p,qs} of pairs){if(!grouped.has(p.name))grouped.set(p.name,{p,qs:[],periods:[]});const group=grouped.get(p.name);group.qs.push(...qs);const bounds=tenureBounds(p);const from=Math.max(lo,bounds[0]),to=Math.min(hi,bounds[1]);const fmt=v=>{const y=Math.floor(v),m=Math.min(12,Math.floor((v-y)*12+0.00001)+1);return m+'.'+y};group.periods.push(govs[gi][0]+' | '+fmt(from)+' – '+fmt(Math.max(from,to-0.000001)));}
+ }
+ for(const {p,qs,periods} of grouped.values()){
  const row=document.createElement('section');row.className='ipi-team-row ipi-compact-government';
- const label=document.createElement('div');label.className='ipi-team-dates';label.textContent=govs[gi][0];row.append(label);
+ const label=document.createElement('div');label.className='ipi-team-dates';label.textContent='ממשלת '+p.name.split(' ').at(-1);row.append(label);
+ for(const period of new Set(periods)){const line=document.createElement('div');line.className='ipi-team-dates';line.textContent=period;row.append(line);}
  const cards=document.createElement('div');cards.className='ipi-team-cards';
  const addGroup=(label,people,isPM)=>{const unique=[...new Map(people.map(p=>[p.name,p])).values()];const g=roleGroup(label,unique,isPM);g.className='ipi-team-card ipi-compact-role';g.querySelectorAll('.ipi-person small').forEach(n=>n.remove());g.append(g.querySelector('button'));g.querySelectorAll('img').forEach(img=>img.style.border='2px solid '+(isPM?'#b58a43':'transparent'));cards.append(g)};
- addGroup('ראש הממשלה',pairs.map(x=>x.p),true);addGroup('השרים האחראים',pairs.flatMap(x=>x.qs),false);row.append(cards);pmIdentity.append(row);
+ addGroup('ראש הממשלה',[p],true);addGroup('השרים האחראים',qs,false);row.append(cards);pmIdentity.append(row);
  }
  if(pmIdentity.children.length===1){const hint=document.createElement('small');hint.textContent='אין בעלי אחריות משותפים בבחירה הנוכחית';pmIdentity.append(hint);}
 
