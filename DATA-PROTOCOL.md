@@ -31,3 +31,6 @@ Use official absolute counts as default where available. Retain population-norma
 - Explicit year-range mode disables manual government selection; reset restores all governments and manual selection.
 - Metric selection must not silently overwrite the period.
 - Before release test initial state, boundary years, partial/full ranges, empty results, hidden selections, disabled controls, reset, switching modes, chart/list consistency, keyboard access, mobile/tablet/desktop and regression. Record actual results; deployment readiness is not QA.
+
+## System-wide filter contract and QA gate
+Dependent option lists must hide out-of-range options, restore them on reset, and synchronize selection with the displayed data. Mutually exclusive filter modes must disable conflicting controls while active. Metric changes must preserve explicit user filters. QA: test narrow and wide ranges, boundary overlap, reset, disabled controls, metric changes, empty results, and mobile/desktop rendering before release.
