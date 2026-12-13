@@ -166,3 +166,5 @@ Inline analysis release f302ac31906f2fa1342cd730655d609514e8e183: full width cha
 13.12.2026 69e13d03fe31367eb4b471e7444af2e7556d2531: top government selector hidden for compatibility, heading changed to year range, redundant help removed. Production dpl_DoZTDVTQRJbBZ8azYzXPTnntTQ6v; browser QA not performed.
 
 13.12.2026 932ad8ad306668459c25e448021ce2610ca37ddb: four approved UI fixes: larger portraits, compact numeric dates, aligned role headers, single-row year controls, read-only government list with four-row scroll. JS syntax passed; browser QA not performed. Deployment dpl_6T8jcGdnjfTFLJA5xYd3SCARWZHR.
+
+13.12.2026 7e8e8ab6f0a04d5b5f6423359b4390f40ab8cf51: dual segmented tenure tracks, PM constrains ministers, role buttons below headings, vertical government scroll, collapsed metric groups, portrait refinements. Syntax passed; browser QA not performed.
