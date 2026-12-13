@@ -1,0 +1,74 @@
+*{box-sizing:border-box}
+html,body{margin:0;background:#EFEBE3;color:#13213C;font-family:Heebo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.page{max-width:420px;margin:0 auto;padding:12px}
+button,select{font:inherit;color:inherit}
+
+/* Controls: outside the screenshot card */
+.controls{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.back{color:#13213C;font-size:14px;align-self:flex-start}
+.row{display:flex;flex-direction:column;gap:4px}
+.row label{font-weight:700;font-size:15px}
+.row select,.pair select{width:100%;min-height:44px;border:1.5px solid #13213C;border-radius:10px;background:#fff;padding:0 10px;font-size:16px}
+.pair{display:flex;align-items:center;gap:8px}
+.pair select{flex:1}
+.pair span{flex:none;font-size:15px}
+.sub{margin:6px 0 0;font-size:17px}
+.capture-btn,.capture-exit{min-height:44px;border:0;border-radius:10px;background:#13213C;color:#fff;font-weight:700;font-size:16px;padding:0 16px;cursor:pointer}
+.capture-exit{display:none;margin:12px auto 0;width:100%}
+
+/* Card */
+.card{background:#fff;border:4px solid #13213C;border-radius:18px;padding:14px 14px 10px;overflow:hidden}
+.brand{color:#7A6232;font-size:12.5px;font-weight:700;letter-spacing:.2px}
+.title{margin:4px 0 0;font-size:21px;line-height:1.25;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.range{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.hero-pct{font-size:44px;font-weight:800;line-height:1.05;margin-top:6px;direction:ltr;text-align:right}
+.hero-line{margin:2px 0 8px;font-size:15px;line-height:1.35}
+
+.people{display:flex;gap:8px;margin:2px 0 4px}
+.people[hidden]{display:none}
+.person{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.person.pm{order:0}.person.min{order:1}
+.portrait{width:64px;height:64px;border-radius:50%;border:2px solid #C9C3B6;padding:0;overflow:hidden;background:#F3EDE1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
+.initials{font-weight:800;font-size:20px;color:#7A6232}
+.pname{font-weight:700;font-size:14px;line-height:1.2}
+.tenure{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:2px 4px;border-radius:6px;font-size:11.5px;line-height:1.3;color:#3A4558;cursor:pointer}
+.tenure.on{background:#E2D4B8;color:#13213C}
+.tenure sup{color:#7A6232}
+.role-btn{border:1px solid #13213C;background:#fff;border-radius:999px;font-size:11.5px;padding:2px 10px;min-height:26px;cursor:pointer}
+
+.chart{width:100%;height:auto;display:block;margin-top:2px}
+.chart .grid{stroke:#E6E2DA;stroke-width:1}
+.chart .tick{font-size:10px;fill:#4A5568;font-family:Heebo,Arial,sans-serif}
+.chart .val{font-size:11.5px;font-weight:700;fill:#13213C;font-family:Heebo,Arial,sans-serif}
+.chart .break{stroke:#7A6232;stroke-width:1;stroke-dasharray:2 3}
+.chart .empty{font-size:14px;fill:#4A5568}
+.legend{display:flex;gap:14px;justify-content:center;font-size:12px;margin:2px 0 4px}
+.legend i{font-style:normal;font-size:10px}
+.legend .up{color:#A8362D}.legend .down{color:#26764D}.legend .flat{color:#9AA0AD}
+.foot{border-top:1px solid #E6E2DA;padding-top:5px}
+.foot p{margin:0 0 2px;font-size:10.5px;line-height:1.35;color:#4A5568}
+.foot p:first-child{color:#7A6232;font-weight:700}
+
+/* Conclusions */
+.conclusions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.conclusions li{background:#fff;border:1.5px solid #D8D2C6;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}
+.conclusions li.pinned{border-color:#13213C}
+.c-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.c-main strong{font-size:22px;direction:ltr;text-align:right}
+.c-main span{font-size:13.5px;line-height:1.35}
+.c-tools{display:flex;flex-direction:column;gap:4px}
+.c-tools button{min-width:44px;min-height:32px;border:1px solid #13213C;background:#fff;border-radius:8px;cursor:pointer;font-size:12px}
+.c-tools button:disabled{opacity:.35;cursor:default}
+.c-tools .pin[aria-pressed=true]{background:#13213C;color:#fff}
+
+/* Role explanation */
+.role-pop{position:fixed;inset:0;background:rgba(19,33,60,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.role-pop[hidden]{display:none}
+.role-box{background:#fff;border-radius:14px;padding:16px;max-width:340px;font-size:14.5px;line-height:1.5}
+.role-box button{margin-top:10px;min-height:44px;width:100%;border:0;border-radius:10px;background:#13213C;color:#fff;font-weight:700}
+
+/* Capture mode: only the card is visible; exit sits below it */
+body.capture .controls,body.capture .role-btn{display:none}
+body.capture .capture-exit{display:block}
+body.capture .page{padding:12px}
