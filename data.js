@@ -24,6 +24,6 @@ const publicationAudit = data.map(m=>({name:m[0],status:"pending_primary_source_
 for(const m of data){m[2]=[];}
 
 // Reviewed against published 2025 NGO chart, hosted by Knesset; not official police data.
-{const m=data.find(m=>m[0]==="קורבנות פשיעה קטלנית בחברה הערבית (נשים)");m[1]=2019;m[2]=[10,16,16,13,16,20,23];m[3]='קורבנות';metricMeta[m[0]]={source:"https://fs.knesset.gov.il/26/Committees/26_cs_bg_16562251.pdf#page=17",table:'תרשים נשים, עמוד 17 בקובץ',notes:'יוזמות אברהם, מקור עצמאי ולא נתוני משטרה. 2008–2018 ו-2026 חסרים. אין להסיק סיבתיות ממשלתית.',direction:'neutral',status:'source_matched'};}
+// Independent series excluded from publication under official-source-only policy.
 
 data.push(["קורבנות רצח בחברה הערבית (נשים, נתוני משטרה)",2015,[14,13,10,14,10,16,16,12,18,18],"קורבנות"]);metricMeta["קורבנות רצח בחברה הערבית (נשים, נתוני משטרה)"]={"source":"https://fs.knesset.gov.il/25/Committees/25_cs_bg_9939259.pdf#page=4","table":"תרשים 3 ותרשים 4","notes":"נתוני משטרה דרך הכנסת, 24.11.2025. שחזור חד-ערכי מסך הנרצחות ואחוז מעוגל; סכום 141 תואם תרשים 4. 2025 חלקית: 18 עד 7.9, לא נכללת בגרף שנתי. נתוני 2013–2014 שנמצאו משתמשים בסיווג לא-יהודיות, ולכן אינם מחוברים.","direction":"neutral","status":"source_matched"};
