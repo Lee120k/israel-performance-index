@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /datasets/
+Disallow: /scripts/
+
+Sitemap: https://israel-performance-index.vercel.app/sitemap.xml
+Sitemap: https://israel-performance-index.vercel.app/news-sitemap.xml
