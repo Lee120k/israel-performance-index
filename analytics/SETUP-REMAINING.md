@@ -1,0 +1,15 @@
+# Account setup still to do (needs Lee's Google login)
+
+1. **GTM**: tagmanager.google.com → account "IPI חדשות", web container for the production domain → Admin › Import Container → `analytics/gtm-container-ipi.json` (Merge, rename conflicts). Admin › Environments → add "Development" → copy `gtm_auth` / `gtm_preview` into `ipi-analytics.js` (`gtmDevAuth`, `gtmDevPreview`). Put the container ID (GTM-XXXX) in `gtmId` and the domain in `productionHosts`. Publish.
+2. **GA4**: analytics.google.com → property "IPI חדשות" (Israel, ILS, Asia/Jerusalem) → Web stream for the domain → copy `G-XXXX` → `GA4_ID=G-XXXX CLARITY_ID=... python3 scripts/build_gtm.py` → re-import.
+   - Key events: `investor_form_success`, `contact_form_success`, `journalist_submission_success`.
+   - Custom dimensions (event scope): article_id, article_title, article_category, author_id, publication_date, content_type, traffic_source, device_type, landing_page, form_type, page_type, click_area, link_domain, is_first_visit, error_type. Custom metrics: reading_time (min), active_reading_time (s), scroll_depth (%), time_to_enter (s), results_count.
+   - Enhanced measurement: turn OFF "Site search" and "Form interactions" (IPI sends its own, avoids duplicates). Data retention 14 months. Google signals off.
+   - Admin › Data filters: internal traffic filter for the editor's IP.
+3. **Clarity**: clarity.microsoft.com (Lee's login) → new project "IPI חדשות" → copy project ID → step 2 command. Settings › Masking: "Strict". Turn on "Consent required" (cookies only after consent).
+   - Segments to save: Homepage, Articles (page_type=article), Breaking news (content_type=breaking_news), Investor form (form_type=investor), Contact (form_type=contact), Journalist pages are never recorded.
+   - Funnels (Clarity › Funnels, from custom events): site_enter → article_view → article_read_50 → article_complete; investor_form_open → investor_form_start → investor_form_submit → investor_form_success.
+   - Rage clicks, dead clicks, quick backs, scroll maps, mobile vs desktop: built in, filter by Device.
+4. **Search Console**: add Domain property for the production domain (DNS TXT at the registrar) → submit `sitemap.xml` and `news-sitemap.xml`. Then run `IPI_SITE_URL=https://<domain> python3 scripts/build_seo.py`, commit, and add the domain to `productionHosts`. Google News: Publisher Center application once there are dated, authored articles.
+5. **Looker Studio** (free): lookerstudio.google.com → Blank report → data sources: GA4 property + Search Console (Site + URL impression tables).
+   Pages: (1) Audience — DAU/WAU/MAU, new vs returning, device, real visitors = site_enter count. (2) Acquisition — session source/medium, organic share, landing pages. (3) Content — article_view by article/category/author, avg active_reading_time, completion rate = article_complete ÷ article_view, read-depth funnel 25/50/75/100, breaking news views/clicks. (4) Conversions — investor/contact/journalist successes, conversion rate per session, error counts. (5) Search — impressions, clicks, CTR, avg position by query (filter "חדשות" queries for the keyword set), by page.
