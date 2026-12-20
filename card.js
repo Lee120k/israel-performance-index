@@ -93,6 +93,7 @@ root.innerHTML = `
     <h2 class="ipc-title" id="ipc-title"></h2>
     <div class="ipc-pct" id="ipc-heroPct"></div>
     <p class="ipc-line" id="ipc-heroLine"></p>
+    <ul class="ipc-insights" id="ipc-insights" aria-label="מה המספרים אומרים"></ul>
     <div class="ipc-people" id="ipc-people"></div>
     <svg class="ipc-chart" id="ipc-chart" viewBox="0 0 340 212" role="img" aria-label="גרף המדד לאורך זמן"></svg>
     <div class="ipc-legend"><span><i class="up">▲</i> עלייה</span><span><i class="down">▼</i> ירידה</span><span><i class="flat">■</i> ללא שינוי</span></div>
@@ -194,7 +195,7 @@ const pctOf = c => c.a && c.a[1] !== 0 ? (c.b[1] / c.a[1] - 1) * 100 : null;
 // Render
 function render() {
   fillPeople();
-  if (!obs.length) { $('title').textContent = metricName; $('heroPct').textContent = ''; $('heroLine').textContent = 'נתונים מתמלאים'; $('people').hidden = true; $('chart').innerHTML = ''; $('foot').innerHTML = ''; $('conclusions').innerHTML = ''; return; }
+  if (!obs.length) { $('title').textContent = metricName; $('heroPct').textContent = ''; $('heroLine').textContent = 'נתונים מתמלאים'; $('insights').innerHTML = ''; $('people').hidden = true; $('chart').innerHTML = ''; $('foot').innerHTML = ''; $('conclusions').innerHTML = ''; return; }
   const list = conclusions();
   const hero = list.find(c => c.key === state.pinned) || list[0];
 
@@ -207,11 +208,51 @@ function render() {
   $('heroPct').style.color = hero.a ? COLORS[dirOf(hero.a[1], hero.b[1])] : COLORS.navy;
   $('heroLine').textContent = (hero.key === 'all' ? '' : hero.key === 'focus' ? hero.label + ': ' : hero.label.split(' (')[0] + ': ') + sentence(hero);
 
+  renderInsights();
   renderPeople();
   renderChart(hero);
   renderFoot();
   renderConclusions(list);
 }
+
+
+// Insights: only what a plain year-on-year comparison cannot show. Computed from the full series up to the
+// selected end year, never from estimates. Each line is skipped when the data does not support it.
+const ONE = { 'קורבנות': 'קורבן אחד', 'תיקים': 'תיק אחד', 'תלונות': 'תלונה אחת', 'מקרים': 'מקרה אחד', 'בקשות': 'בקשה אחת' };
+const ordinal = n => ['', 'הראשונה', 'השנייה', 'השלישית', 'הרביעית', 'החמישית', 'השישית', 'השביעית', 'השמינית', 'התשיעית', 'העשירית'][n] || `ה־${n}`;
+const countWord = n => ['', 'אחת', 'שתי', 'שלוש', 'ארבע', 'חמש', 'שש', 'שבע', 'שמונה', 'תשע', 'עשר'][n] || String(n);
+function insightLines() {
+  const s = obs.filter(([y]) => y <= state.to);
+  if (s.length < 6) return [];
+  const [Y, v] = s.at(-1), first = s[0][0], n = s.length, out = [];
+  // 1. Record run: the last k years are the k highest (or lowest) of the whole series.
+  const run = hi => { let best = 0; for (let k = 1; k <= Math.floor(n / 2); k++) { const tail = s.slice(n - k).map(p => p[1]), before = s.slice(0, n - k).map(p => p[1]); if (hi ? Math.min(...tail) > Math.max(...before) : Math.max(...tail) < Math.min(...before)) best = k; } return best; };
+  const up = run(true), down = run(false);
+  if (up >= 2) out.push(`${countWord(up)} השנים האחרונות (${Y - up + 1}–${Y}) הן ${countWord(up)} השנים הגבוהות ביותר מאז ${first}.`);
+  else if (down >= 2) out.push(`${countWord(down)} השנים האחרונות (${Y - down + 1}–${Y}) הן ${countWord(down)} השנים הנמוכות ביותר מאז ${first}.`);
+  else {
+    const rank = s.filter(p => p[1] > v).length + 1, low = s.filter(p => p[1] < v).length + 1;
+    if (rank === 1) out.push(`${Y} היא שנת השיא מאז ${first}.`);
+    else if (low === 1) out.push(`${Y} היא השנה הנמוכה ביותר מאז ${first}.`);
+    else if (rank <= 3) out.push(`${Y} היא השנה ${ordinal(rank)} בגובהה מתוך ${n} שנים (${first}–${Y}).`);
+    else if (low <= 3) out.push(`${Y} היא השנה ${ordinal(low)} הנמוכה מתוך ${n} שנים (${first}–${Y}).`);
+  }
+  // 2. Against the earlier norm: average of the years before the record run (or before the last year).
+  const k = Math.max(up, down, 1), base = s.slice(0, n - k), avg = base.reduce((t, p) => t + p[1], 0) / base.length;
+  if (avg > 0 && base.length >= 4) {
+    const r = v / avg, span = `${base[0][0]}–${base.at(-1)[0]}`;
+    if (r >= 1.5) out.push(`פי ${fmt(Math.round(r * 10) / 10)} מהממוצע השנתי בשנים ${span} (${fmt(Math.round(avg))}).`);
+    else if (r >= 1.1 || r <= 0.9) out.push(`${r > 1 ? 'גבוה' : 'נמוך'} ב־${fmt(Math.round(Math.abs(r - 1) * 100))}% מהממוצע השנתי בשנים ${span} (${fmt(Math.round(avg))}).`);
+    else out.push(`קרוב לממוצע השנתי בשנים ${span} (${fmt(Math.round(avg))}).`);
+  }
+  // 3. Human scale: how often, for annual counts.
+  if (ONE[unit] && v >= 12) {
+    const hours = 8760 / v;
+    out.push(hours < 24 ? `ב־${Y}: בממוצע ${fmt(v / 365 >= 10 ? Math.round(v / 365) : Math.round(v / 365 * 10) / 10)} ${unit} ביום.` : hours < 72 ? `ב־${Y}: בממוצע ${ONE[unit]} כל ${fmt(Math.round(hours))} שעות.` : `ב־${Y}: בממוצע ${ONE[unit]} כל ${fmt(Math.round(hours / 24))} ימים.`);
+  }
+  return out;
+}
+function renderInsights() { $('insights').innerHTML = insightLines().map(l => `<li>${esc(l)}</li>`).join(''); }
 
 function renderPeople() {
   const blocks = [];
