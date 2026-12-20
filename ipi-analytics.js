@@ -227,7 +227,7 @@
     '#ipi-welcome .box{background:#fff;color:#10263e;max-width:560px;width:100%;border-top:5px solid #bf9854;border-radius:12px;padding:clamp(22px,5vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:92vh;overflow:auto}' +
     '#ipi-welcome .brand{font-weight:bold;color:#176664;font-size:15px;letter-spacing:.02em}#ipi-welcome .brand b{color:#bf9854;font-size:20px;margin-left:6px}' +
     '#ipi-welcome h2{font-size:clamp(26px,4.4vw,34px);line-height:1.15;margin:10px 0 14px;letter-spacing:-.02em}' +
-    '#ipi-welcome p{margin:0 0 12px;color:#30485d}#ipi-welcome ul{margin:0 0 18px;padding:0 20px 0 0;color:#30485d}#ipi-welcome li{margin:4px 0}' +
+    '#ipi-welcome p{margin:0 0 12px;color:#30485d}#ipi-welcome p.tag{font-style:italic;font-weight:bold;color:#8a6a2f;margin-bottom:20px}#ipi-welcome ul{margin:0 0 18px;padding:0 20px 0 0;color:#30485d}#ipi-welcome li{margin:4px 0}' +
     '#ipi-welcome .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}' +
     '#ipi-welcome button{font:inherit;font-size:16px;border-radius:7px;padding:11px 20px;cursor:pointer;border:1px solid #10263e;background:#fff;color:#10263e}' +
     '#ipi-welcome button.pri{background:#10263e;color:#fff;font-weight:bold}' +
@@ -238,10 +238,10 @@
     var st = el('style'); st.textContent = WCSS; d.head.appendChild(st);
     var w2 = el('div', { id: 'ipi-welcome', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ipi-welcome-h' });
     w2.innerHTML = '<div class="box">' +
-      '<div class="brand"><b>IPI</b>חדשות · מדד הביצועים של ישראל</div>' +
-      '<h2 id="ipi-welcome-h">מה באמת המצב שלנו בישראל?</h2>' +
-      '<p>לכל התפתחות במדינה יש מי שאחראי עליה בהנהגה, ויש נתונים שמראים מה באמת קרה. IPI חדשות מחבר בין השניים, ואת המסקנה משאיר לכם.</p>' +
-      '<ul><li>בלי רעש צהוב: נתונים רשמיים, וכל מספר מוביל למקור שלו.</li><li>מי היה אחראי ומתי: ממשלות ושרים לצד הנתונים של תקופתם.</li><li>מאגר פתוח לכל אזרח, עיתונאי וחוקר, לשיחה ציבורית מבוססת.</li></ul>' +
+      '<div class="brand"><b>IPI</b>מה מצבנו · מדד הביצועים של ישראל</div>' +
+      '<h2 id="ipi-welcome-h">מה מצבנו בישראל?</h2>' +
+      '<p>הנתונים של כולנו, במקום אחד. מי היה אחראי, מה באמת קרה, ואתם מחליטים.</p>' +
+      '<p class="tag">הנהגה נמדדת במציאות.</p>' +
       (first
         ? '<div class="go"><button type="button" class="pri" data-w="accept">כניסה לאתר</button><button type="button" data-w="reject">כניסה בלי עוגיות מדידה</button></div>' +
           '<p class="fine">"כניסה לאתר" מאשרת עוגיות מדידה אנונימיות (Google Analytics ו-Microsoft Clarity) שעוזרות לנו להבין מה נקרא. איננו אוספים שמות, טלפונים או תוכן טפסים. <a data-w="custom" tabindex="0">התאמה אישית</a> · אפשר לשנות בכל עת דרך "הגדרות פרטיות".</p>'

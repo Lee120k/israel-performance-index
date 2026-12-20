@@ -21,7 +21,7 @@ const res=[]; const ok=(name,cond,info='')=>res.push([cond?'PASS':'FAIL',name,in
  let cc=await consentCalls(p);
  ok('consent default denied first', cc[0][0]==='default' && /"analytics_storage":"denied"/.test(cc[0][1]) && /"ad_user_data":"denied"/.test(cc[0][1]), cc[0][1]);
  ok('welcome gate shown on first visit', await p.isVisible('#ipi-welcome'));
- ok('welcome explains mission + consent choices', (await p.textContent('#ipi-welcome')).includes('רעש צהוב') && (await p.textContent('#ipi-welcome')).includes('להחליט')||(await p.textContent('#ipi-welcome')).includes('משאיר לכם') && (await p.textContent('#ipi-welcome')).includes('כניסה בלי עוגיות מדידה') && (await p.textContent('#ipi-welcome')).includes('התאמה אישית'));
+ ok('welcome explains mission + consent choices', (await p.textContent('#ipi-welcome')).includes('מה מצבנו בישראל?') && (await p.textContent('#ipi-welcome')).includes('הנהגה נמדדת במציאות') && (await p.textContent('#ipi-welcome')).includes('כניסה בלי עוגיות מדידה') && (await p.textContent('#ipi-welcome')).includes('התאמה אישית'));
  ok('no tracking events before entering', (await ev(p)).filter(x=>!/^ipi_/.test(x.event)).length===0);
  await p.click('[data-w=reject]');
  let se=(await ev(p)).find(x=>x.event==='site_enter'); ok('site_enter on click (real visitor)', se && se.is_first_visit==='yes' && se.time_to_enter>=0, JSON.stringify(se));
