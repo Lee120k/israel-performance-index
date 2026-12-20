@@ -74,3 +74,9 @@ Success is recorded **only** when the backend answers 2xx and does not return `{
 
 ## QA
 Local headless Chromium, desktop 1280×800 and mobile 390×700: see `analytics/QA-RESULTS.md`.
+
+## Contact box delivery (`/api/contact`)
+- Serverless relay `api/contact.js` → existing n8n workflow "IPI | Investor and contact form" → Gmail to the editor. Webhook URL only in Vercel env `N8N_CONTACT_WEBHOOK`; recipient only inside n8n. Browser never sees either.
+- Body (JSON): `name, email, topic ("יצירת קשר" | "השקעה ותמיכה" | "הגשת כתבה"), message, consent:"yes"`, optional `phone`, honeypot `website` (must stay empty). Article submissions also: `headline, sources, rights:"yes"`, optional `link, credit, note`.
+- Returns `{ok:true}` only when n8n confirms delivery; otherwise 4xx/5xx with `{ok:false}`.
+- Front end: `<form data-ipi-form="contact">` and `IPIAnalytics.deliver(form, fetch('/api/contact', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(data)}))`.
